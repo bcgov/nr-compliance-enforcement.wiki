@@ -10,6 +10,6 @@ Here's how you can connect using Cyberduck:
 2. Click the "Open Connection" icon.  You'll see a dialog box pop up, enter the following information:
 > * Amazon S3 (from the dropdown list at the top)
 > * Server: (stored in OpenShift's secret vault as object-store-host)
-> * Access Key ID: (stored in OpenShift's secret vault as object-store-user)
+> * Access Key ID: (stored in OpenShift's secret vault as object-store-access-key)
 > * Secret Access Key:  (stored in OpenShift's secret vault as object-store-secret-key)
 3. Click Connect
