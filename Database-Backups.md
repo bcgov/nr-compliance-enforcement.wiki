@@ -18,3 +18,7 @@ The backup requires the following environment variables to be set:
 
 These variables have been incorporated into the OpenShift deployment pipeline.  The openshift.deploy.yml file references the OpenShift secrets in each of the dev/test/prod namespaces, so each environment has their own set up backups (see https://github.com/bcgov/nr-compliance-enforcement/wiki/NRS-Objectstore).
 
+## Restoration
+
+To be documented once https://apps.nrs.gov.bc.ca/int/jira/browse/COMPENF-364 has been completed
+
