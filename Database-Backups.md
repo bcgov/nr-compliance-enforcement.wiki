@@ -1,4 +1,4 @@
-Backups are created using the Ministry-supplied [backup-container](https://github.com/BCDevOps/backup-container).
+Backups are copied over to objectstore by extending the Ministry's existing [backup-container project](https://github.com/bcgov/backup-container) to a [forked project](https://github.com/bcgov/backup-container-compliance-enforcement) (https://github.com/bcgov/backup-container-compliance-enforcement).
 
 Rolling Backups have been implemented as follows:
 
@@ -6,9 +6,9 @@ Rolling Backups have been implemented as follows:
 * A month of weekly backups (executed on every Sunday)
 * A backup from the previous month
 
-The objectstore backup functionality was added on top of the Ministry's existing backup-container project (https://github.com/bcgov/backup-container).  This project was forked to https://github.com/bcgov/backup-container-compliance-enforcement in order to add the functionality required to backup to objectstore.
+These backups are automated as a cronjob in OpenShift, and require no manual steps to trigger.
 
-The backup requires the following environment variables to be set:
+The backup to objectstore requires the following environment variables to be set:
 
 * OBJECTSTORE_URL: e.g. nrs.objectstore.gov.bc.ca:443
 * OBJECTSTORE_ACCESS_KEY: Obtained after requesting an objectstore bucket
