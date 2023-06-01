@@ -16,7 +16,9 @@ The backup to objectstore requires the following environment variables to be set
 * OBJECTSTORE_BUCKET: Obtained after requesting an objectstore bucket
 * OBJECTSTORE_BACKUP_DIRECTORY: directory within your objectstore bucket (e.g. "backups")
 
-These variables have been incorporated into the OpenShift deployment pipeline.  The openshift.deploy.yml file references the OpenShift secrets in each of the dev/test/prod namespaces, so each environment has their own set up backups (see https://github.com/bcgov/nr-compliance-enforcement/wiki/NRS-Objectstore).
+These variables have been incorporated into the OpenShift deployment pipeline.  The openshift.deploy.yml file references the OpenShift secrets in each of the dev/test/prod namespaces, so each environment has their own set up backups.
+
+Backups are immediately available by accessing the objectstore bucket for this project (see https://github.com/bcgov/nr-compliance-enforcement/wiki/NRS-Objectstore).
 
 ## Restoration
 
