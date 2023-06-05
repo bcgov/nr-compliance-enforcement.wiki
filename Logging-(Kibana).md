@@ -1,6 +1,8 @@
+# Introduction
+
 Logs can be queried via Kibana (https://kibana-openshift-logging.apps.silver.devops.gov.bc.ca/app/kibana).  Kibana is an open-source data visualization and exploration tool developed by Elastic. It is designed to work in conjunction with Elasticsearch, a distributed search and analytics engine, to provide a user-friendly interface for analyzing and visualizing data stored in Elasticsearch.  
 
-To start:
+# Setting up Kibana
 
 1. Create an index (e.g. app-*), then click "Next step"
 
@@ -15,3 +17,13 @@ To start:
 Note: Ensure that the time period is set correctly, by default only the last 15 minutes of logs are displayed (see orange arrow in below screenshot).
 
 <img width="1799" alt="image" src="https://github.com/bcgov/nr-compliance-enforcement/assets/37384879/92997dc7-712a-40cd-a424-555a1ff8077c">
+
+# Alternate Methods of Viewing Logs
+
+Logs can be viewed for specific pods in specific OpenShift namespaces.  To do so:
+
+1. Select the pod of your choice (https://console.apps.silver.devops.gov.bc.ca/k8s/ns/c1c7ed-test/core~v1~Pod)
+2. Click the "Logs" tab, and then click "Show in Kibana"
+
+![image](https://github.com/bcgov/nr-compliance-enforcement/assets/37384879/bd4d0adb-c272-41ec-b345-5859a135e56d)
+
