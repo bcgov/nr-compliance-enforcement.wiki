@@ -10,7 +10,7 @@ You can connect to each of these buckets using a tool of your choice (e.g. S3 Br
 
 # Viewing Objectstore
 
-Here's how you can connect using S3 Browser:
+## S3 Browser:
 
 1. Open S3 Browser
 2. Click "Add New Account" OR Fill in the window that popped up when you opened the application for the first time with the following information:
@@ -24,7 +24,7 @@ Here's how you can connect using S3 Browser:
 3. Click Save Changes
 
 
-Here's how you can connect using Cyberduck:
+## Cyberduck:
 
 1. Open Cyberduck
 2. Click the "Open Connection" icon.  You'll see a dialog box pop up, enter the following information:
