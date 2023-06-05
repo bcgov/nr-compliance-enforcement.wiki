@@ -20,6 +20,11 @@ These variables have been incorporated into the OpenShift deployment pipeline.  
 
 Backups are immediately available by accessing the objectstore bucket for this project (see https://github.com/bcgov/nr-compliance-enforcement/wiki/NRS-Objectstore).
 
+The objectstore bucket is organized by daily, weekly, and monthly backups (see below).
+
+![image](https://github.com/bcgov/nr-compliance-enforcement/assets/37384879/d4d814a1-efcc-4d9b-8cb1-2b4b45ec3e9f)
+
+
 ## Restoration
 
 To be documented once https://apps.nrs.gov.bc.ca/int/jira/browse/COMPENF-364 has been completed
