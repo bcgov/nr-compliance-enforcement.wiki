@@ -1,6 +1,4 @@
-Logs are available via Kibana (https://kibana-openshift-logging.apps.silver.devops.gov.bc.ca/app/kibana).
-
-Logs are scraped from all pods, and can be queried on using Kibana's search tools.
+Logs can be queried via Kibana (https://kibana-openshift-logging.apps.silver.devops.gov.bc.ca/app/kibana).  Kibana is an open-source data visualization and exploration tool developed by Elastic. It is designed to work in conjunction with Elasticsearch, a distributed search and analytics engine, to provide a user-friendly interface for analyzing and visualizing data stored in Elasticsearch.  
 
 To start:
 
@@ -15,4 +13,3 @@ To start:
 3. Click "Discover" (see blue arrow in below screenshot) to begin your search.  By default, any output from a console log will be captured here, in any of your applications associated with your idir.  You can narrow down the results using the search field (green arrow in below screenshot).  Ensure that the time period is set correctly, by default only the last 15 minutes of logs are displayed (see orange arrow in below screenshot).
 
 <img width="1799" alt="image" src="https://github.com/bcgov/nr-compliance-enforcement/assets/37384879/92997dc7-712a-40cd-a424-555a1ff8077c">
-
