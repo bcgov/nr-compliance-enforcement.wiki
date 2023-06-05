@@ -10,6 +10,8 @@ To start:
 
 <img width="962" alt="image" src="https://github.com/bcgov/nr-compliance-enforcement/assets/37384879/86d87b47-8e91-4e93-9ae2-060647128bba">
 
-3. Click "Discover" (see blue arrow in below screenshot) to begin your search.  By default, any output from a console log will be captured here, in any of your applications associated with your idir.  You can narrow down the results using the search field (green arrow in below screenshot).  Ensure that the time period is set correctly, by default only the last 15 minutes of logs are displayed (see orange arrow in below screenshot).
+3. Click "Discover" (see blue arrow in below screenshot) to begin your search.  By default, any output from a console log will be captured here, in any of your applications associated with your idir.  You can narrow down the results using the search field (green arrow in below screenshot).  For example, you can filter logs by pod name or even by text (e.g. typing "backend" will return all the logs that contain the text "backend").  
+
+Note: Ensure that the time period is set correctly, by default only the last 15 minutes of logs are displayed (see orange arrow in below screenshot).
 
 <img width="1799" alt="image" src="https://github.com/bcgov/nr-compliance-enforcement/assets/37384879/92997dc7-712a-40cd-a424-555a1ff8077c">
