@@ -1,3 +1,5 @@
+# Introduction
+
 Backups are copied over to objectstore by extending the Ministry's existing [backup-container project](https://github.com/bcgov/backup-container) to a [forked project](https://github.com/bcgov/backup-container-compliance-enforcement) (https://github.com/bcgov/backup-container-compliance-enforcement).
 
 Rolling Backups have been implemented as follows:
@@ -7,6 +9,8 @@ Rolling Backups have been implemented as follows:
 * A backup from the previous month
 
 These backups are automated as a cronjob in OpenShift, and require no manual steps to trigger.
+
+# Configuration
 
 The backup to objectstore requires the following environment variables to be set:
 
