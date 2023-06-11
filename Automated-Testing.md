@@ -7,3 +7,12 @@ Jest unit tests are maintained for the backend.  We opted to use Cypress tests f
 This project incorporates Cypress tests into the pipeline.  If you want to run the tests locally, you can use this command
 
 `npx cypress run --browser chromium --config baseUrl=http://localhost:3000`
+
+# Use Cypress to View Test Runs
+
+# `cd frontend`
+# `npm run cypress:open`
+# Select "e2e Testing"
+<img width="1183" alt="image" src="https://github.com/bcgov/nr-compliance-enforcement/assets/37384879/a53a5060-67d7-4323-b93a-ffc7b584f880">
+# Select your browser of choice
+# Select your tester
