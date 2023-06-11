@@ -13,6 +13,6 @@ This project incorporates Cypress tests into the pipeline.  If you want to run t
 1. `cd frontend`
 2. `npm run cypress:open`
 3. Select "e2e Testing"
-<img width="1183" alt="image" src="https://github.com/bcgov/nr-compliance-enforcement/assets/37384879/a53a5060-67d7-4323-b93a-ffc7b584f880">
 4. Select your browser of choice
 5. Select your tester
+<img width="1183" alt="image" src="https://github.com/bcgov/nr-compliance-enforcement/assets/37384879/a53a5060-67d7-4323-b93a-ffc7b584f880">
