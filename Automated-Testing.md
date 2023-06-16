@@ -4,9 +4,11 @@ Jest unit tests are maintained for the backend.  We opted to use Cypress tests f
 
 # Cypress Automated e2e Tests
 
-This project incorporates Cypress tests into the pipeline.  If you want to run the tests locally, you can use this command
+This project incorporates Cypress tests into the pipeline.  If you want to run the tests locally, you can use this command.
 
 `npx cypress run --browser chromium --config baseUrl=http://localhost:3000`
+
+There's a test account that is used in the pipeline (username ENCETST1).
 
 # Use Cypress to View Test Runs
 
