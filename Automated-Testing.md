@@ -8,6 +8,10 @@ This project incorporates Cypress tests into the pipeline.  If you want to run t
 
 `npx cypress run --browser chromium --config baseUrl=http://localhost:3000`
 
+To run a specific test, use --spec
+
+`npx cypress run --browser chromium --config baseUrl=http://localhost:3000 --spec {path to spec file}`
+
 There's a test account that is used in the pipeline (username ENCETST1).
 
 # Use Cypress to View Test Runs
