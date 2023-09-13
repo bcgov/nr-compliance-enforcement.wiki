@@ -1,9 +1,3 @@
-Scenario: You want to start a single docker service, like the database, but you want to start the backend and/or frontend via npm?
-
-Try this!
-
-    docker-compose up -d database cd backend npm start cd .. cd frontend npm start
-
 Scenario: You want to generate new CRUD classes?
 
 Solution: use the nest cli
