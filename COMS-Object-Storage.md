@@ -1,0 +1,16 @@
+This project uses the NRS Object Store and the Common Object Management Service (COMS) API in order to store files in S3 storage.  For more information see:
+* https://github.com/bcgov/common-object-management-service/
+
+## Environment Mapping
+
+The following table indicates the mapping that is in place between this application, the object store and the COMS API
+
+| Application Environment | Object Store Bucket | COMS Environment | COMS Buckets                                         |
+| ----------------------- | --------------------| ---------------- | ---------------------------------------------------- |
+| Dev and Localhost       | cedsde              | dev              | ba17e1f8-b2e9-47ef-b17c-fe3441003c85 (@barrfalk)     |
+|                         |                     |                  | dfa6101f-0c43-42d4-8592-c2da2be521be (@afwilcox)     |
+|                         |                     |                  | f45a5a7d-ad56-4965-bf5a-cdb4cd045c89 (@marqueone-ps) |
+|                         |                     |                  | afe61496-2439-4f42-8dea-9f97a9cd104a (@cnesmithsalus)|
+|                         |                     |                  | b105c416-21cd-44fa-8f5b-175d6ca56e93 (OpenShift PRs) |
+| Test                    | cedsts              | test             | d8fbfec3-b3fd-4d53-aa19-11172857150a (OpenShift Test)|
+| Prod                    | TBD                 | prod             | TBD                                  (OpenShift Prod)|
