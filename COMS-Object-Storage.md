@@ -21,4 +21,6 @@ To set up a new bucket for use by the application the following requests to the 
 * PUT /bucket -- Creates the bucket
 * PUT /permission/bucket/{bucketId} -- Adds permissions to bucket (optional)
 
+Once complete either the OpenShift secret or the .ENV file for local usage should be updated with the newly created bucketId
+
 Note that the call to grant permission to the bucket requires an internal COMS UserId.   This can be found by calling the COMS method GET /user and supplying valid search criteria.  However a user will only be found if they have have interacted previously with the COMS API.   One way to force an interaction is to have the user log in to BCBox (https://bcgov.github.io/common-service-showcase/services/bcbox.html) in the target environment.
