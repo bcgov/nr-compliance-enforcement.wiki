@@ -14,3 +14,11 @@ The following table indicates the mapping that is in place between this applicat
 |                         |                     |                  | b105c416-21cd-44fa-8f5b-175d6ca56e93 (OpenShift PRs) |
 | Test                    | cedsts              | test             | d8fbfec3-b3fd-4d53-aa19-11172857150a (OpenShift Test)|
 | Prod                    | TBD                 | prod             | TBD                                  (OpenShift Prod)|
+
+## Onboarding A New Bucket
+
+To set up a new bucket for use by the application the following requests to the COMS API are required
+* PUT /bucket -- Creates the bucket
+* PUT /permission/bucket/{bucketId} -- Adds permissions to bucket (optional)
+
+Note that the call to grant permission to the bucket requires an internal COMS UserId.   This can be found by calling the COMS method GET /user and supplying valid search criteria.  However a user will only be found if they have have interacted previously with the COMS API.   One way to force an interaction is to have the user log in to BCBox (https://bcgov.github.io/common-service-showcase/services/bcbox.html) in the target environment.
