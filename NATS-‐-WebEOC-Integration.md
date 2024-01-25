@@ -14,3 +14,5 @@ Note that an .env file is required to start WebEOC.  Here are the required param
 * WEBEOC_COMPLAINT_HISTORY_DAYS=1
 * WEBEOC_CRON_EXPRESSION="*/5 * * * *"
 * NATS_HOST="nats://localhost:4222"
+
+Also note that if you're starting this via docker-compose that you'll want the .env file in your root directory.
