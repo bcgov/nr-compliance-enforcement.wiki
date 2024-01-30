@@ -41,9 +41,19 @@ The following table indicates the mapping that is in place between this applicat
 ## Onboarding A New Bucket
 
 To set up a new bucket for use by the application the following requests to the COMS API are required
-* PUT /bucket -- Creates the bucket
-* PUT /permission/bucket/{bucketId} -- Adds permissions to bucket (optional)
+* PUT /bucket -- Creates the bucket.  The following parameters are required:
+   * accessKeyId - The Access Key Id for the bucket you are going to create (e.g. nrs-ceds-del) 
+   * bucket - The name of the S3 bucket in the NRS Object Store (e.g. cedsde)
+   * bucketName - The name you want COMS to use for your bucket (e.g. Compliance and Enforcement Local Development: <Developer Name>)
+   * endpoint - The URL to the NRS Object Store (e.g. https://nrs.objectstore.gov.bc.ca:443)
+   * secretAccessKey - The secret access key to your bucket from the NRS Object Store
+   * active - If the bucket should be active in COMS (e.g. True)
+   * key - The folder to use withing your bucket (e.g. dev-<developername>)
+
+* PUT /permission/bucket/{bucketId} -- Adds permissions to bucket (optional).  The following parameters are required.
+   * userId - The COMS Unique User GUID
+   * permcode - One of either CREATE, READ, UPDATE, DELETE or Manage  
 
 Once complete either the OpenShift secret or the .ENV file for local usage should be updated with the newly created bucketId
 
-Note that the call to grant permission to the bucket requires an internal COMS UserId.   This can be found by calling the COMS method GET /user and supplying valid search criteria.  However a user will only be found if they have have interacted previously with the COMS API.   One way to force an interaction is to have the user log in to BCBox (https://bcgov.github.io/common-service-showcase/services/bcbox.html) in the target environment.
+Note that the call to grant permission to the bucket requires an internal COMS UserId.   This can be found by calling the COMS method GET /user and supplying valid search criteria.  However a user will only be found if they have have interacted previously with the COMS API.   One way to force an interaction is to have the user log in to the complaint management application in the target environment and access a complaint.   This will attempt to retrieve the attachments for a complaint, fail, but will still record the users identity in the system.   
