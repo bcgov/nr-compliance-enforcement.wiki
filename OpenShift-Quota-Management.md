@@ -34,4 +34,19 @@ So you looked at the Pods, and you can't find any that don't belong.   Unfortuna
 
 ![image](https://github.com/bcgov/nr-compliance-enforcement/assets/19497416/47e0634c-3a47-427f-8cb1-b9f601904a11)
 
-This will delete all of the application Pods until either a new commit is issued for the Pull Request, or the deployment actions are re-run.
+This will delete all of the application Pods until either a new commit is issued for the Pull Request, or the _deployment actions_ are re-run.
+
+![image](https://github.com/bcgov/nr-compliance-enforcement/assets/19497416/b14d5c85-742c-4968-b305-1fc3df73ed3a)
+
+## Removing the NATS Pods
+
+The NATS container is special as it is deployed through Helm.   
+
+1. Log into the OpenShift console as a _Developer_
+2. Select Helm
+3. Type the number of the Pull Request you want to remove in the search box
+4. From the _..._ menu select _Delete Helm Release_
+
+![image](https://github.com/bcgov/nr-compliance-enforcement/assets/19497416/150ff7ef-cb2e-47b7-bdc4-9ef6eaefdc97)
+
+To redeploy the NATS container, go into the pull Re-run the _Deploy NATS to OpenShift action_ in the same fashion as described above
