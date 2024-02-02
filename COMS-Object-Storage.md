@@ -3,24 +3,7 @@ This project uses the NRS Object Store and the Common Object Management Service 
 
 ## NRS Object Store
 
-To access the NRS Object Store start by downloading an S3 browser
-*  https://s3browser.com/ is recommended but not required.
-
-You will need to supply the following information when setting up the account:
-* Account Type: S3 Compatible Storage
-* REST Endpoint: nrs.objectstore.gov.bc.ca:443
-* Access Key Id: nrs-ceds_del | nrs-ceds-tst | nrs-ceds_prd
-* Secret Access Key: <See OpenShift Secrets>
-
-It is recommended that you encrypt your access keys and use SSL/TLS
-
-Your setup should look something like this:
-
-![image](https://github.com/bcgov/nr-compliance-enforcement/assets/19497416/6b29c0f9-5b8e-4fba-bf4e-4ad579d15834)
-
-Once connected you can see the Bucket and the folders that correspond to the COMS Bucket below.  It should be noted that individual folders within the Object Store all map to their own COMS Bucket.   The picture below shows the dev environment as that is currently the old environment that supports multiple logical COMS Buckets for a single NRS Object Store Bucket
-
-![image](https://github.com/bcgov/nr-compliance-enforcement/assets/19497416/f4b21fde-51d9-4051-afeb-5823b21b4dd3)
+See: https://github.com/bcgov/nr-compliance-enforcement/wiki/NRS-Objectstore
 
 ## Environment Mapping
 
