@@ -11,5 +11,5 @@ Note: the
 
 
 [frontend.env.txt](https://github.com/bcgov/nr-compliance-enforcement/files/13993769/frontend.env.txt)
-[webeoc.env.txt](https://github.com/bcgov/nr-compliance-enforcement/files/13993770/webeoc.env.txt)
-[backend.env.txt](https://github.com/bcgov/nr-compliance-enforcement/files/14091583/backend.env.txt)
+[backend.env.txt](https://github.com/bcgov/nr-compliance-enforcement/files/14217729/backend.env.txt)
+[webeoc.env.txt](https://github.com/bcgov/nr-compliance-enforcement/files/14217730/webeoc.env.txt)
