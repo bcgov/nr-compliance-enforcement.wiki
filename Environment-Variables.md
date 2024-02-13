@@ -3,7 +3,7 @@ Below are the development .env files, with any secret information removed.
 
 Note: the files should be renamed to .env and placed in the directories as follows:
 
-* backend.evn: rename to .env and place in backend folder
+* backend.env: rename to .env and place in backend folder
 * frontend.env: rename to .env and place in frontend folder
 * webeoc.env: rename to .env and place in webeoc folder .  
 
