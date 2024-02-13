@@ -7,9 +7,15 @@ Note: the
 
 * backend.evn: rename to .env and place in backend folder
 * frontend.env: rename to .env and place in frontend folder
-* webeoc.env: rename to .env and place in root folder (if using docker compose).  Also note that depending on how you're running the app, you'll want to update the port on the COMPLAINTS_MANAGEMENT_API_URL environment variable to match the port that the backend is listening on.
+* webeoc.env: rename to .env and place in webeoc folder .  
 
+For the webeoc.env values, the values are dependant on how you're running the project.  If you're using docker-compose to start webeoc, then the values should be
 
+`NATS_HOST="nats://host.docker.internal:4222"`
+`COMPLAINTS_MANAGEMENT_API_URL="http://host.docker.internal:3000/v1"`
+
+ Also note that depending on how you're running the app, you'll want to update the port on the COMPLAINTS_MANAGEMENT_API_URL environment variable to match the port that the backend is listening on.
+
+[webeoc.env.txt](https://github.com/bcgov/nr-compliance-enforcement/files/14272185/webeoc.env.txt)
 [frontend.env.txt](https://github.com/bcgov/nr-compliance-enforcement/files/13993769/frontend.env.txt)
 [backend.env.txt](https://github.com/bcgov/nr-compliance-enforcement/files/14217729/backend.env.txt)
-[webeoc.env.txt](https://github.com/bcgov/nr-compliance-enforcement/files/14217730/webeoc.env.txt)
