@@ -9,7 +9,7 @@ Note: the
 * frontend.env: rename to .env and place in frontend folder
 * webeoc.env: rename to .env and place in webeoc folder .  
 
-For the webeoc.env values, the values are dependant on how you're running the project.  If you're using docker-compose to start webeoc, then the values should be
+The webeoc.env values are dependant on how you're running the project.  If you're using docker-compose to start webeoc, then the values should be
 
 `NATS_HOST="nats://host.docker.internal:4222"`
 `COMPLAINTS_MANAGEMENT_API_URL="http://host.docker.internal:3000/v1"`
