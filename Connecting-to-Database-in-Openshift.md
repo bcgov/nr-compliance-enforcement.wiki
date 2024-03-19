@@ -3,4 +3,5 @@
 3. In a terminal window, paste the login command
 4. Select the project that namespace (e.g. `oc project c1c7ed-test`)
 5. Find the database pod by running the command `oc get pods`
-6. Port forward to the database pod `oc port-forward {podname} 5433:5432
+6. Port forward to the database pod `oc port-forward {podname} 5433:5432 (note 5433 is arbitrary, this is the port that you're going to connect to locally)
+7. Use your database explorer of choice (I like DBeaver) to connect to the database.  You can connect to the database using the host localhost, and the port 5433 (or whatever port you indicated on step 6 above).
