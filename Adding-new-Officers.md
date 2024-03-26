@@ -17,4 +17,4 @@ SELECT gen_random_uuid(), 'FBAGGINS', 'FLYWAY', now(), 'FLYWAY', now(), person_g
 FROM inserted
 ON CONFLICT DO NOTHING;
 
-3. Grant the user access to the coms bucket (instructions to be filled in)
+3. Grant the user access to the coms bucket (see [COMS Section](https://github.com/bcgov/nr-compliance-enforcement/wiki/COMS-Object-Storage)).  Note that users will need to login to the application after step 2 before this step will work.
