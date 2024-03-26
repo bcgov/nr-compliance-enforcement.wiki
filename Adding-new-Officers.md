@@ -4,7 +4,7 @@ To add a new officer manually:
 
 2. Insert the user into the database
 
-WITH inserted AS (
+`WITH inserted AS (
   INSERT INTO public.person
   (person_guid, first_name, middle_name_1, middle_name_2, last_name, create_user_id, create_utc_timestamp, update_user_id, update_utc_timestamp)
   VALUES(gen_random_uuid(), 'Frodo', NULL, NULL, 'Baggins', 'FLYWAY', now(), 'FLYWAY', now())
@@ -15,6 +15,6 @@ INSERT INTO public.officer
 (officer_guid, user_id, create_user_id, create_utc_timestamp, update_user_id, update_utc_timestamp, person_guid, office_guid, auth_user_guid)
 SELECT gen_random_uuid(), 'FBAGGINS', 'FLYWAY', now(), 'FLYWAY', now(), person_guid, '<insert office guid here>'::uuid, '<insert user's guid here from CSS>'::uuid
 FROM inserted
-ON CONFLICT DO NOTHING;
+ON CONFLICT DO NOTHING;`
 
 3. Grant the user access to the coms bucket (see [COMS Section](https://github.com/bcgov/nr-compliance-enforcement/wiki/COMS-Object-Storage)).  Note that users will need to login to the application after step 2 before this step will work.
