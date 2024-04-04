@@ -2,8 +2,9 @@ Below are the development .env files, with any secret information removed.
 
 
 Note: the files should be renamed to .env and placed in the directories as follows:
+Note2: If you're running as a container, you'll want to update the localhost values to "host.docker.internal".
 
-* backend.env: rename to .env and place in backend folder
+* backend.env: rename to .env and place in backend folder 
 * frontend.env: rename to .env and place in frontend folder
 * webeoc.env: rename to .env and place in webeoc folder .  
 
