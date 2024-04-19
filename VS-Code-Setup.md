@@ -11,6 +11,7 @@ Optional:
 - Docker: [Install from Marketplace](https://marketplace.visualstudio.com/items?itemName=ms-azuretools.vscode-docker)
 - Prettier SQL VSCode: [Install from Market place](https://marketplace.visualstudio.com/items?itemName=inferrinizzard.prettier-sql-vscode)
 - SonarLint: [Install from Market place](https://marketplace.visualstudio.com/items?itemName=SonarSource.sonarlint-vscode)
+- GitHub Pull Requests: [Install from Market place](https://marketplace.visualstudio.com/items?itemName=GitHub.vscode-pull-request-github)
 
 ## VSCode Configuration
 VSCode needs to be configured for all developer to use the same settings to prevent some of the more egregious merge conflicts, these will be cause predominantly because of whitespace and code formatting as well as line lengths. 
