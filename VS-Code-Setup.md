@@ -28,6 +28,10 @@ Indent Size:
 - this should be set to "tabSize" which should be set to 2 spaces, see Tab Size
 ![image](https://github.com/bcgov/nr-compliance-enforcement/assets/100624415/04cbccad-a236-4bc1-a36b-1a9573bd08cf)
 
+Word Wrap Column:
+- This is a similar setting to the Prettier Line with and should be set to be 120 characters as well
+![image](https://github.com/bcgov/nr-compliance-enforcement/assets/100624415/aced342c-0bfb-4c0b-9890-3e9e586f3942)
+
 
 ### Prettier
 The prettier extension has a number of settings that should be set 
@@ -59,6 +63,7 @@ In this settings fill you'll want to copy and paste the included json into your 
 "editor.tabSize": 2,
 "editor.formatOnSave": true,
 "editor.indentSize": "tabSize",
+"editor.wordWrapColumn": 120,
 "prettier.trailingComma": "all",
 "prettier.singleAttributePerLine": true,
 "prettier.printWidth": 120,
