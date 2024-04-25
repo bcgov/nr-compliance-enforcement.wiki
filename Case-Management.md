@@ -6,6 +6,8 @@ The case management component of this application is located in the Emerald Clus
      * decorate your PR in this repository with a label indicating which "Slot" your Case Management PR is deployed into
      * If your change is a breaking change put an exclamation mark (!) into your PR title.  For example fix!: Refactored Case Management to be more awesome
 
+For more information on Case Management slots see the following: https://github.com/bcgov/nr-compliance-enforcement-cm/wiki/Deployment-Process
+
 # Updating your OpenShift Instance to point to the correct Case Management PR
 
 By default all new PRs point to a Case Management environment that reflects what is currently in the Main branch of that repository, but there are some instances when you need to override this and point to one of the 5 available Case Management deployment slots.
