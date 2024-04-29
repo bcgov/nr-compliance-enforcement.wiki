@@ -31,47 +31,53 @@ The objectstore bucket is organized by daily, weekly, and monthly backups (see b
 
 ## Restoration
 
-1. Download and unzip the backup sql file from obectstore (see above)
-2. Connect to the cluster by copying [this](https://oauth-openshift.apps.silver.devops.gov.bc.ca/oauth/token/request) and running that command in terminal or command prompt.
-3. Find the database pod 
+1. Pause the backend container
+
+`oc get dc`
+
+`oc scale dc/<deployment-config-name> --replicas=0`
+
+2. Download and unzip the backup sql file from obectstore (see above)
+3. Connect to the cluster by copying [this](https://oauth-openshift.apps.silver.devops.gov.bc.ca/oauth/token/request) and running that command in terminal or command prompt.
+4. Find the database pod 
 
 `oc get pods | grep database`) and port forward to it 
 
 `oc port-forward {podname} 5433:5432`
 
-4. Open a second terminal/command prompt, navigate to the directory where the backup file was downloaded to in step 1 above
-5. Connect to postgres
+5. Open a second terminal/command prompt, navigate to the directory where the backup file was downloaded to in step 1 above
+6. Connect to postgres
 
 `psql -U nr-compliance-enforcement -h localhost -p 5434`
 
-6. Create a temporary database that we'll connect to so that we can drop the nr-compliance-enforcement database 
+7. Create a temporary database that we'll connect to so that we can drop the nr-compliance-enforcement database 
 
 `CREATE DATABASE temp_db;`
 
-7. Quit the session and connect to the temp_db
+8. Quit the session and connect to the temp_db
 
 `\q`
 `psql -U nr-compliance-enforcement -h localhost -p 5434 -d temp_db`
 
-8. Drop all existing connections
+9. Drop all existing connections
 
 `SELECT pg_terminate_backend(pg_stat_activity.pid)
 FROM pg_stat_activity
 WHERE pg_stat_activity.datname = 'nr-compliance-enforcement';`
 
-9. Drop the database 
+10. Drop the database 
 
 `DROP DATABASE IF EXISTS 'nr-compliance-enforcement';`
 
-10. Recreate the database
+11. Recreate the database
 
 `CREATE DATABASE 'nr-compliance-enforcement';`
 
-11. Quit the session
+12. Quit the session
 
 `\q`
 
-12. Drop the temp_db
+13. Drop the temp_db
 
 `psql -U nr-compliance-enforcement -h localhost -p 5434 -d nr-compliance-enforcement`
 
@@ -79,7 +85,7 @@ WHERE pg_stat_activity.datname = 'nr-compliance-enforcement';`
 
 `\q`
 
-13. Restore the database
+14. Restore the database
 
 `psql -U nr-compliance-enforcement -h localhost -p 5434 -f {file name}`
 
