@@ -35,7 +35,9 @@ The objectstore bucket is organized by daily, weekly, and monthly backups (see b
 2. Connect to the cluster by copying [this](https://oauth-openshift.apps.silver.devops.gov.bc.ca/oauth/token/request) and running that command in terminal or command prompt.
 3. Find the database pod 
 
-`oc get pods | grep database`) and port forward to it `oc port-forward {podname} 5433:5432
+`oc get pods | grep database`) and port forward to it 
+
+`oc port-forward {podname} 5433:5432`
 
 4. Open a second terminal/command prompt, navigate to the directory where the backup file was downloaded to in step 1 above
 5. Connect to postgres
