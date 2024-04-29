@@ -63,7 +63,20 @@ WHERE pg_stat_activity.datname = 'nr-compliance-enforcement';`
 
 `DROP DATABASE IF EXISTS 'nr-compliance-enforcement';`
 
-10. Restore the database
+10. Recreate the database
+
+`CREATE DATABASE 'nr-compliance-enforcement';`
+
+11. Quit the session
+
+`\q`
+
+12. Restore the database
 
 `psql -U nr-compliance-enforcement -h localhost -p 5434 -f {file name}`
+
+13. Delete temp_db
+
+`psql -U nr-compliance-enforcement -h localhost -p 5434`
+`DROP DATABASE temp_db`
 
