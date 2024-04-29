@@ -89,5 +89,7 @@ WHERE pg_stat_activity.datname = 'nr-compliance-enforcement';`
 
 `psql -U nr-compliance-enforcement -h localhost -p 5434 -f {file name}`
 
-Note, if this process takes a while the backend container may need to be restart.
+15. Recreate the pod
+
+`oc scale dc/<deployment-config-name> --replicas=1`
 
