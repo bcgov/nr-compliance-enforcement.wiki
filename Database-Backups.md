@@ -37,31 +37,31 @@ The objectstore bucket is organized by daily, weekly, and monthly backups (see b
 
 `oc get pods | grep database`) and port forward to it `oc port-forward {podname} 5433:5432
 
-3. Open a second terminal/command prompt, navigate to the directory where the backup file was downloaded to in step 1 above
-4. Connect to postgres
+4. Open a second terminal/command prompt, navigate to the directory where the backup file was downloaded to in step 1 above
+5. Connect to postgres
 
 `psql -U nr-compliance-enforcement -h localhost -p 5434`
 
-5. Create a temporary database that we'll connect to so that we can drop the nr-compliance-enforcement database 
+6. Create a temporary database that we'll connect to so that we can drop the nr-compliance-enforcement database 
 
 `CREATE DATABASE temp_db;`
 
-6. Quit the session and connect to the temp_db
+7. Quit the session and connect to the temp_db
 
 `\q`
 `psql -U nr-compliance-enforcement -h localhost -p 5434 -d temp_db`
 
-7. Drop all existing connections
+8. Drop all existing connections
 
 `SELECT pg_terminate_backend(pg_stat_activity.pid)
 FROM pg_stat_activity
 WHERE pg_stat_activity.datname = 'nr-compliance-enforcement';`
 
-5. Drop the database 
+9. Drop the database 
 
 `DROP DATABASE IF EXISTS 'nr-compliance-enforcement';`
 
-6. Restore the database
+10. Restore the database
 
 `psql -U nr-compliance-enforcement -h localhost -p 5434 -f {file name}`
 
