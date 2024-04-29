@@ -31,7 +31,7 @@ The objectstore bucket is organized by daily, weekly, and monthly backups (see b
 
 ## Restoration
 
-1. Download the backup sql file from obectstore (see above)
+1. Download and unzip the backup sql file from obectstore (see above)
 2. Connect to the cluster by copying [this](https://oauth-openshift.apps.silver.devops.gov.bc.ca/oauth/token/request) and running that command in terminal or command prompt.
 3. Find the database pod 
 
