@@ -67,11 +67,11 @@ WHERE pg_stat_activity.datname = 'nr-compliance-enforcement';`
 
 10. Drop the database 
 
-`DROP DATABASE IF EXISTS 'nr-compliance-enforcement';`
+`DROP DATABASE IF EXISTS "nr-compliance-enforcement";`
 
 11. Recreate the database
 
-`CREATE DATABASE 'nr-compliance-enforcement';`
+`CREATE DATABASE "nr-compliance-enforcement";`
 
 12. Quit the session
 
