@@ -18,5 +18,6 @@ The webeoc.env values are dependant on how you're running the project.  If you'r
 
 Final note: you also need to set the password for WEBEOC_PASSWORD.  This is the password used to connect to the WebEOC API.  Reach out to Alec or Barrett for this.
 
-
-[backend.env.txt](https://github.com/bcgov/nr-compliance-enforcement/files/14217729/backend.env.txt)
+* [frontend.env.txt](https://github.com/bcgov/nr-compliance-enforcement/files/15224396/frontend.env.txt)
+* [webeoc.env.txt](https://github.com/bcgov/nr-compliance-enforcement/files/15224397/webeoc.env.txt)
+* [backend.env.txt](https://github.com/bcgov/nr-compliance-enforcement/files/14217729/backend.env.txt)
