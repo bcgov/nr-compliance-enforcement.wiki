@@ -11,12 +11,12 @@ Note2: If you're running as a container, you'll want to update the localhost val
 The webeoc.env values are dependant on how you're running the project.  If you're using docker-compose to start webeoc, then the values should be
 
 `NATS_HOST="nats://host.docker.internal:4222"`
-`COMPLAINTS_MANAGEMENT_API_URL="http://host.docker.internal:3000/v1"`
+
+`COMPLAINTS_MANAGEMENT_API_URL="http://host.docker.internal:3000/api/v1"`
 
  Also note that depending on how you're running the app, you'll want to update the port on the COMPLAINTS_MANAGEMENT_API_URL environment variable to match the port that the backend is listening on.
 
 Final note: you also need to set the password for WEBEOC_PASSWORD.  This is the password used to connect to the WebEOC API.  Reach out to Alec or Barrett for this.
 
-[webeoc.env.txt](https://github.com/bcgov/nr-compliance-enforcement/files/14272185/webeoc.env.txt)
-[frontend.env.txt](https://github.com/bcgov/nr-compliance-enforcement/files/13993769/frontend.env.txt)
+
 [backend.env.txt](https://github.com/bcgov/nr-compliance-enforcement/files/14217729/backend.env.txt)
