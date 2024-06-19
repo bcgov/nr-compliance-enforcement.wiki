@@ -20,3 +20,5 @@ ON CONFLICT DO NOTHING;
 ```
 
 3. Grant the user access to the coms bucket (see [COMS Section](https://github.com/bcgov/nr-compliance-enforcement/wiki/COMS-Object-Storage)).  Note that users will need to login to the application after step 2 before this step will work.
+
+Note, if adding this to a repeatable flyway script, you should use a hard-coded guid for the person and officer instead of. gen_random_uuid().  This will prevent adding duplicate people/officers to the database.
