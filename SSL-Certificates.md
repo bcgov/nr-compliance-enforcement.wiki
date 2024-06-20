@@ -5,11 +5,11 @@ The following instructions are done on a Mac, though the same commands should wo
 1. Create a file named passphrase.txt with a strong password in it.
 2. Create a private key: `openssl genpkey -algorithm RSA -out private.key -pkeyopt rsa_keygen_bits:2048`
 3. Create the CSR file 
-`openssl req -new -passin file:passphrase.txt -key natcomplaints.nrs.gov.bc.ca.key -out natcomplaints.nrs.gov.bc.ca.csr -subj "/C=CA/ST=British Columbia/L=Victoria/O=Government of the Province of British Columbia/OU=FLNRORD/CN=natcomplaints.nrs.gov.bc.ca"`
+`openssl req -new -passin file:passphrase.txt -key private.key -out natcomplaints.nrs.gov.bc.ca.csr -subj "/C=CA/ST=British Columbia/L=Victoria/O=Government of the Province of British Columbia/OU=FLNRORD/CN=natcomplaints.nrs.gov.bc.ca"`
 4. In open shift, go to the route and copy the key and place in a file named <url>.key
 5. In same directory, create a new file named passphrase.txt, with a strong password in its contents
 6. Run this command 
-`openssl req -new -passin file:passphrase.txt -key natcasemanagement-api.nrs.gov.bc.ca.key -out natcasemanagement-api.nrs.gov.bc.ca.csr -subj "/C=CA/ST=British Columbia/L=Victoria/O=Government of the Province of British Columbia/OU=FLNRORD/CN=natcasemanagement-api.nrs.gov.bc.ca"`
+`openssl req -new -passin file:passphrase.txt -key natcomplaints.nrs.gov.bc.ca.key -out natcomplaints.nrs.gov.bc.ca.csr -subj "/C=CA/ST=British Columbia/L=Victoria/O=Government of the Province of British Columbia/OU=FLNRORD/CN=natcomplaints.nrs.gov.bc.ca"`
 7. Request a new cert (e.g. https://apps.nrs.gov.bc.ca/int/jira/browse/INFRA-23115).  Note, if you don't have permission to the INFRA project, you'll get a 404 or a permission denied error.
 8. Wait until the certificate is created.
 
