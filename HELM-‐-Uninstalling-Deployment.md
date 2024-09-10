@@ -4,7 +4,7 @@
 * In a terminal window, paste the login command
 * List the helm projects to find the one you want to uninstall: `helm list --all`
 * `helm uninstall {project name}` to uninstall the project
-* You'll need to manually delete the pvc in OpenShift, or using the following OC commands
+* You'll need to manually delete the pvcs in OpenShift, or using the following OC commands
 
 To get a list of pvc names:
 `oc get pvc -n {namespace}`
@@ -13,3 +13,9 @@ To delete a pvc by name:
 `oc delete pvc {pvc name} -n {namespace}`
 
 Note {namespace} is c1c7ed-dev, c1c7ed-test, or c1c7ed-prod (don't delete the prod pvc).
+
+Note, each PR will typically have two PCS:
+* data-nr-compliance-enforcement-{PR}-bitnami-pg-0 (this stores the database)
+* nr-compliance-enforcement-{PR}-nats-js (this persists any nats/jetstream messages).
+
+You'll want to delete both when uninstalling your PR manually.
