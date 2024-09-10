@@ -5,6 +5,7 @@
 * List the helm projects to find the one you want to uninstall: `helm list --all`
 * `helm uninstall {project name}` to uninstall the project
 * You'll need to manually delete the pvcs in OpenShift, or using the following OC commands
+* Note: you also need to install helm (https://helm.sh/docs/intro/install/)
 
 To get a list of pvc names:
 `oc get pvc -n {namespace}`
