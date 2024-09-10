@@ -21,6 +21,8 @@ Note, each PR will typically have two PCS:
 
 You'll want to delete both when uninstalling your PR manually.
 
+If you want to redeploy, you can rerun your github action: https://github.com/bcgov/nr-compliance-enforcement/actions
+
 # Install Openshift & Helm
 For macOS and Windows you can use Homebrew or Chocolatey to install both helm and openshift commands
 
