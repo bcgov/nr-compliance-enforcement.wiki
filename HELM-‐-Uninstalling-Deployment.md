@@ -31,7 +31,7 @@ Install homebrew:
 brew install openshift-cli
 brew install helm
 
-##windows
+## windows
 Install Chocolatey: 
 `https://chocolatey.org/install`
 
