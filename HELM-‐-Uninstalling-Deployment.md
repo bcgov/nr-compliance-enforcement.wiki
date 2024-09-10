@@ -10,6 +10,6 @@ To get a list of pvc names:
 `oc get pvc -n {namespace}`
 
 To delete a pvc by name:
-`oc delete pvc {pvc name} -n {namespace}
+`oc delete pvc {pvc name} -n {namespace}`
 
 Note {namespace} is c1c7ed-dev, c1c7ed-test, or c1c7ed-prod (don't delete the prod pvc).
