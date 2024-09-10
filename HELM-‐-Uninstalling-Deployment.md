@@ -20,3 +20,20 @@ Note, each PR will typically have two PCS:
 * nr-compliance-enforcement-{PR}-nats-js (this persists any nats/jetstream messages).
 
 You'll want to delete both when uninstalling your PR manually.
+
+# Install Openshift & Helm
+For macOS and Windows you can use Homebrew or Chocolatey to install both helm and openshift commands
+
+## macOS
+Install homebrew: 
+`/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"`
+
+brew install openshift-cli
+brew install helm
+
+##windows
+Install Chocolatey: 
+`https://chocolatey.org/install`
+
+choco install openshift-cli
+choco install kubernetes-helm
