@@ -25,15 +25,19 @@ You'll want to delete both when uninstalling your PR manually.
 For macOS and Windows you can use Homebrew or Chocolatey to install both helm and openshift commands
 
 ## macOS
-Install homebrew: 
+Install homebrew:
+
 `/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"`
 
 brew install openshift-cli
+
 brew install helm
 
 ## windows
 Install Chocolatey: 
+
 `https://chocolatey.org/install`
 
 choco install openshift-cli
+
 choco install kubernetes-helm
