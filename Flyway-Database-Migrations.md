@@ -21,7 +21,7 @@ Automated database migrations are handled by Flyway.  Here's how Flyway is confi
 
 7. **Best Practices / Conventions**: 
 
-* DDL Operations such as Creating Tables, Altering Tables, etc. MUST go in a versioned script (V{#.#.#}__{description}) as these operations often cannot be re-run.  
+* DDL Operations such as Creating Tables, Altering Tables, etc. MUST go in a new versioned script (V{#.#.#}__{description}) as these operations often cannot be re-run.  
 * DML Operations that insert or modify code tables that are stored in redux MUST go in the repeatable script R__Create-Test-Data.sql as this script will increment the code table version value that will prompt a redux refresh.    
 * All other DML Operations SHOULD go into a repeatable script following the R__{description} naming convention as this allows for the incremental development and maintenance of data without causing script-bloat where multiple scripts are making successive updates to the same rows of data.
 * Before making a new repeatable script check that a script that doesn't modify this data doesn't already exist as the execution order of the repeatable scripts is not guaranteed.   
