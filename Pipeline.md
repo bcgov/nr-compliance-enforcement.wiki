@@ -8,7 +8,7 @@ To create a hotfix, start by branching off the hotfix branch. For example, if th
 
 Creating a pull request (PR) for this into the `main` branch will deploy an instance of the hotfix in the **DEV Namespace** in OpenShift. Once ready, you can promote it to test through an approval step in GitHub actions.
 
-Merging the hotfix branch into `main` triggers the request to promote the hotfix to production. This requires an approval step by **Alec**, **Scarlett**, or **Barrett** via GitHub actions.
+Merging the hotfix branch into `main` triggers the request to promote the hotfix to production. This requires an approval step by **Alec**, **Scarlett**, or **Barrett** via GitHub actions (see deployment section below).
 
 # Releases
 
@@ -16,7 +16,7 @@ A release is the standard process for promoting features from **dev** to **test*
 
 All feature branches for the release should be branched off of the release branch, such as `/release/orca/ce-123`.
 
-Creating a PR of your feature branch into the release branch will automatically deploy to the **DEV** environment in OpenShift. Once the PR is approved and merged, it triggers a promotion to the **TEST** environment, requiring approval by **Alec**, **Scarlett**, or **Barrett**.
+Creating a PR of your feature branch into the release branch will automatically deploy to the **DEV** environment in OpenShift. Once the PR is approved and merged, it triggers a deployment to the **TEST** environment, requiring approval by **Alec**, **Scarlett**, or **Barrett** (see deployment section below).
 
 After the promotion to test, a release candidate is queued up for production. Migrating to production requires an authorized person to approve the promotion via GitHub actions.
 
