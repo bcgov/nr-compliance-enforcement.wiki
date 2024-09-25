@@ -36,3 +36,10 @@ Referring to the screenshot below, you'll want to:
 4. Then watch it migrate to test! (edited)
 
 ![image](https://github.com/bcgov/nr-compliance-enforcement/assets/37384879/71c532b2-57fc-4b56-83b4-9b99d5147f53)
+
+# Pipeline Visualized
+
+To be updated to reflect release and hotfix actions
+
+![C E Pipeline_2024-01-19_19-36-56](https://github.com/bcgov/nr-compliance-enforcement/assets/37384879/3fc426db-b2fd-4137-b0c6-7092766c8fbf)
+
