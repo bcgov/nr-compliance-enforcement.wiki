@@ -10,9 +10,9 @@ Note2: If you're running as a container, you'll want to update the localhost val
 
 The webeoc.env values are dependant on how you're running the project.  If you're using docker-compose to start webeoc, then the values should be
 
-`NATS_HOST="nats://host.docker.internal:4222"`
+`NATS_HOST="nats://host.docker.internal:4222"` or if your machine is a distro of linux use: `NATS_HOST="nats://172.18.0.1:4222"` for bridge mode.
 
-`COMPLAINTS_MANAGEMENT_API_URL="http://host.docker.internal:3000/api/v1"`
+`COMPLAINTS_MANAGEMENT_API_URL="http://host.docker.internal:3000/api/v1"` or as above, use `COMPLAINTS_MANAGEMENT_API_URL="http://172.18.0.1:3000/api/v1"` for linux.
 
  Also note that depending on how you're running the app, you'll want to update the port on the COMPLAINTS_MANAGEMENT_API_URL environment variable to match the port that the backend is listening on.
 
