@@ -14,7 +14,7 @@ To run a specific test, use --spec
 
 `npx cypress run --browser chromium --config baseUrl=http://localhost:3000 --spec {path to spec file}`
 
-There's a test account that is used in the pipeline (username ENCETST1).
+Make sure the CYPRESS_KEYCLOAK_USER and CYPRESS_KEYCLOAK_PASSWORD environment vars are set to the appropriate test credentials, as there's a specific test account that is used in the pipeline (username ENCETST1).
 
 # Use Cypress to View Test Runs
 
