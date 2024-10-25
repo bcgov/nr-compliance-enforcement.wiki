@@ -1,4 +1,4 @@
-The related library for common types for this project is stored in a separate source repo [HERE](https://github.com/bcgov/nrs-ce-common-types)
+The related library for common types for this project is stored in a separate source repo [HERE](https://github.com/bcgov/nr-compliance-enforcement-common)
 
 The intent of this code is to form the basis for a shared set of types for all code that accesses the compliance-enforcement system.
 
