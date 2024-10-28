@@ -11,3 +11,12 @@
 # Adding Team Members:
 
 https://developer.gov.bc.ca/docs/default/component/platform-developer-docs/docs/app-monitoring/sysdig-monitor-setup-team/#create-sysdig-team-access
+
+
+***
+
+Once you have access to the sysdig UI, you can be added to available alerts via version control at `terraform/channels.tf` by adding your email.
+
+for updating alerts, you can modify test or prod alerts in `terraform/alerts_test.tf` or `terraform/alerts_prod.tf` and new alerts can be added as 1 of 2 terraform resource types: a [sysdig alert](https://registry.terraform.io/providers/sysdiglabs/sysdig/latest/docs/resources/monitor_alert_v2_metric) or a [promql based alert](https://registry.terraform.io/providers/sysdiglabs/sysdig/latest/docs/resources/monitor_alert_v2_prometheus) 
+
+> Generally, promql based alerts are preferred as prometheus is common on all platforms and transferable.
