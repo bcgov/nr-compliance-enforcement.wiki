@@ -20,3 +20,5 @@ Once you have access to the sysdig UI, you can be added to available alerts via 
 for updating alerts, you can modify test or prod alerts in `terraform/alerts_test.tf` or `terraform/alerts_prod.tf` and new alerts can be added as 1 of 2 terraform resource types: a [sysdig alert](https://registry.terraform.io/providers/sysdiglabs/sysdig/latest/docs/resources/monitor_alert_v2_metric) or a [promql based alert](https://registry.terraform.io/providers/sysdiglabs/sysdig/latest/docs/resources/monitor_alert_v2_prometheus) 
 
 > Generally, promql based alerts are preferred as prometheus is common on all platforms and transferable.
+
+> If you're unfamiliar with writing prometheus queries, you can use the explorer to experiment in the [sysdig UI](https://app.sysdigcloud.com/#/explore/query/advanced?last=3600) and copy out the query. Be aware that double quotes need to be escaped when in the terraform.
