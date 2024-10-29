@@ -14,6 +14,7 @@ https://developer.gov.bc.ca/docs/default/component/platform-developer-docs/docs/
 
 
 ***
+# Updating & Adding Alerts
 
 Once you have access to the sysdig UI, you can be added to available alerts via version control at `terraform/channels.tf` by adding your email.
 
