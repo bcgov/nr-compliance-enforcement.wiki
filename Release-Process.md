@@ -30,7 +30,17 @@ Option 3: Hotfix Releases
 
 # Migration to Test
 
-TBC
+Precondition: A pull request has been approved and merged into a release branch
+
+1) Click on the actions tab and find the most recent pending merge to release action
+
+![image](https://github.com/user-attachments/assets/0d88eb5a-a997-44a8-8902-92a83b7a2c91)
+
+2) Click on review deployments, select the test environment and then approve and deploy
+
+![image](https://github.com/user-attachments/assets/e3861461-1d89-40b7-a1f0-3aa73e8e1b67)
+
+3) Verify that the deployment completes
 
 # Migration to Prod
 
