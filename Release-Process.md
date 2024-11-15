@@ -26,7 +26,7 @@ Option 3: Hotfix Releases
 
 2) Ensure you have synchronized the latest changes
 
-3) Create the release branch using the convention hotfix/{release-name}
+3) Create the release branch using the convention hotfix/{ticket-number}
 
 # Migration to Test
 
