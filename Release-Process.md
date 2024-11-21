@@ -44,10 +44,12 @@ Precondition: A pull request has been approved and merged into a release branch
 
 # Migration to Prod
 
-1) Create a pull request to merge the contents of the release branch into main
+1) Check to see if there is a Case Management component to the release, if so follow the instructions here: https://github.com/bcgov/nr-compliance-enforcement-cm/wiki/Release-Process
 
-2) Approve the pull request
+2) Create a pull request to merge the contents of the release branch into main
 
-3) Click on the actions tab and find the merge to main action
+3) Approve the pull request
 
-4) select the prod environment and then approve and deploy
+4) Click on the actions tab and find the merge to main action
+
+5) select the prod environment and then approve and deploy
