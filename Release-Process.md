@@ -48,8 +48,10 @@ Precondition: A pull request has been approved and merged into a release branch
 
 2) Create a pull request to merge the contents of the release branch into main
 
-3) Approve the pull request
+3) Approve the pull request via the Files Changed Tab
 
 4) Click on the actions tab and find the merge to main action
+
+5) 
 
 5) select the prod environment and then approve and deploy
