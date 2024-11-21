@@ -44,4 +44,10 @@ Precondition: A pull request has been approved and merged into a release branch
 
 # Migration to Prod
 
-TBC
+1) Create a pull request to merge the contents of the release branch into main
+
+2) Approve the pull request
+
+3) Click on the actions tab and find the merge to main action
+
+4) select the prod environment and then approve and deploy
