@@ -10,7 +10,9 @@ Option 1: Concurrent Releases - when there are multiple release branches active 
 
 ![image](https://github.com/user-attachments/assets/09eb2791-7871-4009-9ecc-37cc4b408610)
 
-Note: More than 2 parallel release branches is not recommended.
+Note 1: More than 2 parallel release branches is not recommended.
+
+Note 2: After one release branch is merged to main, the release branch should be rebased to main.  This may cause some minor conflicts.
 
 Option 2: Sequential Releases - when there is no active release branches
 
@@ -50,8 +52,15 @@ Precondition: A pull request has been approved and merged into a release branch
 
 3) Approve the pull request via the Files Changed Tab
 
-4) Click on the actions tab and find the merge to main action
+4) Click on the actions tab and find the "Release to Production Workflow" then click "Run Workflow"
 
-5) 
+![image](https://github.com/user-attachments/assets/16440d46-f700-4787-a8d7-5e9eb089ff02)
 
-5) select the prod environment and then approve and deploy
+5) You will be prompted to enter the branch name, enter it as directed and press Run workflow
+
+![image](https://github.com/user-attachments/assets/04c44cf7-c1c2-47e4-afc5-ac44364fa2bc)
+
+6) If the next release branch has already been created, rebase the in progress release branch with main from your favorite development tool (I don't believe you can do this from Github).   
+
+
+
