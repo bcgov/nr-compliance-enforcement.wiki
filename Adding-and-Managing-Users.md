@@ -27,7 +27,7 @@ There are 3 steps to adding a user to the NatCom application
 
 ![image](https://github.com/user-attachments/assets/b19c1b01-8f2b-46aa-bfb6-8ad174b77147)
 
-6. Click on the User and assign them a role from the dropdown.  See TBD for more information about roles
+6. Click on the User and assign them a role from the dropdown.  See [Roles](https://github.com/bcgov/nr-compliance-enforcement/wiki/Roles) for more information about roles
 
 ![image](https://github.com/user-attachments/assets/9db545c5-0491-45e7-a1a6-b1aed33395cb)
 
