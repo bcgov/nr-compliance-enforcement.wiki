@@ -21,7 +21,7 @@ See https://github.com/bcgov/nr-compliance-enforcement/wiki/Openshift
 * Password Protect the XLSX File (See Alec or Miwa for the scheme).
 * Format the date column (Column C 'Date Logged) to be of type Date in the format YYYY-MM-DD
 
-![image](https://github.com/user-attachments/assets/d06f5922-a945-4f12-b556-8c66b66205ba)
+![image](https://github.com/user-attachments/assets/d279b098-4bb1-480b-a4a1-f103bf26e27d)
 
 * Format the datetime column (Column D 'Incident Datetime) to be of type Custom in the format YYYY-MM-DD hh:mm
 
