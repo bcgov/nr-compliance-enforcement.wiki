@@ -33,10 +33,6 @@ To set up a new bucket for use by the application the following requests to the 
    * active - If the bucket should be active in COMS (e.g. True)
    * key - The folder to use withing your bucket (e.g. dev-<developername>)
 
-* PUT /permission/bucket/{bucketId} -- Adds permissions to bucket (optional).  The following parameters are required.
-   * userId - The COMS Unique User GUID
-   * permcode - One of either CREATE, READ, UPDATE, DELETE or Manage  
-
 Once complete either the OpenShift secret or the .ENV file for local usage should be updated with the newly created bucketId
 
-Note that the call to grant permission to the bucket requires an internal COMS UserId.   This can be found by calling the COMS method GET /user and supplying valid search criteria.  However a user will only be found if they have have interacted previously with the COMS API.   One way to force an interaction is to have the user log in to the complaint management application in the target environment and access a complaint.   This will attempt to retrieve the attachments for a complaint, fail, but will still record the users identity in the system.   
+See [Adding and Managing Users](https://github.com/bcgov/nr-compliance-enforcement/wiki/Adding-and-Managing-Users) for how to grant permission to the bucket.
