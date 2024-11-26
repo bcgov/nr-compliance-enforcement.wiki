@@ -34,22 +34,88 @@ There are 3 steps to adding a user to the NatCom application
 
 ## Adding a user to NatCom Database
 
-2. Insert the user into the database
+The following tables need to have records inserted:
+* person
+* officer
 
-```
-WITH inserted AS (
-  INSERT INTO public.person
-  (person_guid, first_name, middle_name_1, middle_name_2, last_name, create_user_id, create_utc_timestamp, update_user_id, update_utc_timestamp)
-  VALUES(gen_random_uuid(), 'Frodo', NULL, NULL, 'Baggins', 'FLYWAY', now(), 'FLYWAY', now())
-  ON CONFLICT DO NOTHING
-  RETURNING person_guid
-)
-INSERT INTO public.officer
-(officer_guid, user_id, create_user_id, create_utc_timestamp, update_user_id, update_utc_timestamp, person_guid, office_guid)
-SELECT gen_random_uuid(), 'FBAGGINS', 'FLYWAY', now(), 'FLYWAY', now(), person_guid, '<insert office guid here>'::uuid
-FROM inserted
-ON CONFLICT DO NOTHING;
-```
+`INSERT INTO
+  public.person (
+    person_guid,
+    first_name,
+    middle_name_1,
+    middle_name_2,
+    last_name,
+    create_user_id,
+    create_utc_timestamp,
+    update_user_id,
+    update_utc_timestamp
+  )
+VALUES
+  (
+    '6fd73cad-cbc7-49f1-888a-b24dc8abd824'::uuid,
+    'Frodo',
+    NULL,
+    NULL,
+    'Baggins',
+    'FLYWAY',
+    '2023-06-29 22:16:16.754',
+    'FLYWAY',
+    '2023-06-29 22:16:16.754'
+  ) ON CONFLICT
+DO NOTHING;`
+
+`INSERT INTO
+  public.officer (
+    officer_guid,
+    user_id,
+    create_user_id,
+    create_utc_timestamp,
+    update_user_id,
+    update_utc_timestamp,
+    person_guid,
+    office_guid,
+    auth_user_guid
+  )
+VALUES
+  (
+    'efcbaae4-505b-4db3-b036-7ec8b8dd8c6d'::uuid,
+    'FBAGGINS',
+    'FLYWAY',
+    '2023-06-29 22:16:16.754',
+    'FLYWAY',
+    '2023-06-29 22:16:16.754',
+    '6fd73cad-cbc7-49f1-888a-b24dc8abd824'::uuid,
+    'c3d8519c-73cb-48a1-8058-358883d5ef4f'::uuid,
+    'ef0bc810-58a7-4080-ad7a-b5bbdd0d2efe'::uuid
+  ) ON CONFLICT
+DO NOTHING;`
+
+Important Notes:
+* Both the person_guid and the officer_guid should be generated
+* The following fields are required:
+    * person.person_guid
+    * person.first_name
+    * person.last_name
+    * person.create_user_id
+    * person.create_utc_timestamp
+    * officer.officer_guid
+    * officer.user_id
+    * officer.create_user_id
+    * officer.create_utc_timestamp
+    * officer.person_guid
+    * officer.auth_user_guid
+* officer.person_guid must match person.person_guid
+* officer.office_guid:
+    * Is required for COS users and should correspond to the entry in the office table that represents the community they are assigned to.   
+    * For CEEB users this value should be null.
+    * For production support staff that are not COS or CEEB users the COSHQ office can be used, or the value can be null.
+* the value used for officer.auth_user_guid is their IDIR guid and can be found from Single Sign-On page described in the previous section.  After searching (and possibly importing) the user, click the eye icon to bring up their details and find the guid
+
+![image](https://github.com/user-attachments/assets/3852a287-47c6-4aca-834d-9c480f23269f)
+![image](https://github.com/user-attachments/assets/20ca54e0-fa09-4eb4-9d54-019428bf4d15)
+
+
+## Adding a user to COMS
 
 3. Grant the user access to the coms bucket (see [COMS Section](https://github.com/bcgov/nr-compliance-enforcement/wiki/COMS-Object-Storage)).  Note that users will need to login to the application after step 2 before this step will work.
 
