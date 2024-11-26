@@ -23,3 +23,13 @@ for updating alerts, you can modify test or prod alerts in `terraform/alerts_tes
 > Generally, promql based alerts are preferred as prometheus is common on all platforms and transferable.
 
 > If you're unfamiliar with writing prometheus queries, you can use the explorer to experiment in the [sysdig UI](https://app.sysdigcloud.com/#/explore/query/advanced?last=3600) and copy out the query. Be aware that double quotes need to be escaped when in the terraform.
+
+***
+# Subscribing to Alerts
+
+By default you are not subscribed to alerts.  To add a subscription see the following terraform file:
+* terraform/channels.tf
+
+Inside that file, you can add your email address to the recipient list for test and/or prod:
+
+recipients              = ["jonathan.funk@gov.bc.ca", "Alec.2.Wilcox@gov.bc.ca"]
