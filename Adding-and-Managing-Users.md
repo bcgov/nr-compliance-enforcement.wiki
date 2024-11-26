@@ -91,7 +91,7 @@ VALUES
 DO NOTHING;`
 
 Important Notes:
-* Both the person_guid and the officer_guid should be generated
+* Both the person_guid and the officer_guid should **NOT** be generated via a database function to avoid duplicate data being inserted.   
 * The following fields are required:
     * person.person_guid
     * person.first_name
@@ -117,6 +117,59 @@ Important Notes:
 
 ## Adding a user to COMS
 
-3. Grant the user access to the coms bucket (see [COMS Section](https://github.com/bcgov/nr-compliance-enforcement/wiki/COMS-Object-Storage)).  Note that users will need to login to the application after step 2 before this step will work.
+See [COMS Section](https://github.com/bcgov/nr-compliance-enforcement/wiki/COMS-Object-Storage)).  For more information on COMS and buckets.
 
-Note, if adding this to a repeatable flyway script, you should use a hard-coded guid for the person and officer instead of. gen_random_uuid().  This will prevent adding duplicate people/officers to the database.
+The following COMS API calls are required to setup a user:
+
+* GET /user -- Find their internal COMS user GUID.  This will not return any data until COMS "knows" about the user.  In other words, the user has to log into NatCOM first for this search to return any data.   The following parameters are recommended.
+    * lastName - the last name of the user you wish to search
+    * firstName (optional) - the first name of the user you with to search
+
+This will return data that looks like this - the key information you need for this call is the UserId:
+
+`[
+    {
+        _**"userId": "9be98a83-1057-4559-bb50-cae5ce07ae40",**_
+        "identityId": "D1691F96AC544D8A86834318E21151FA",
+        "idp": "idir",
+        "username": "d1691f96ac544d8a86834318e21151fa@idir",
+        "email": "alec.wilcox@gov.bc.ca",
+        "firstName": "Alec",
+        "fullName": "Wilcox, Alec MOTI:EX",
+        "lastName": "Wilcox",
+        "active": true,
+        "createdBy": "00000000-0000-0000-0000-000000000000",
+        "createdAt": "2024-03-14T18:53:46.045Z",
+        "updatedBy": null,
+        "updatedAt": null
+    }]`
+
+
+* PUT /permission/bucket/{bucketId} -- Adds permissions to bucket.  The following parameters are required in array form.
+   * userId - The COMS Unique User GUID from the previous call
+   * permcode - READ for read only users or READ, CREATE, UPDATE, DELETE for other users.
+
+Here is a sample input:
+
+`[
+    {
+    "userId": "87cd57d6-ab60-4ff3-83e9-8b20505fe30d",
+    "permCode": "READ"
+    },
+    {
+    "userId": "87cd57d6-ab60-4ff3-83e9-8b20505fe30d",
+    "permCode": "CREATE"
+    },
+    {
+    "userId": "87cd57d6-ab60-4ff3-83e9-8b20505fe30d",
+    "permCode": "UPDATE"
+    },
+    {
+    "userId": "87cd57d6-ab60-4ff3-83e9-8b20505fe30d",
+    "permCode": "DELETE "
+    }
+]`
+
+
+
+
