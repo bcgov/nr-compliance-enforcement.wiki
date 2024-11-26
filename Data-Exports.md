@@ -12,7 +12,7 @@ See https://github.com/bcgov/nr-compliance-enforcement/wiki/Openshift
 
 ## Export of Scripts
 
-* Execute hwcr_export.sql
+* Execute cos_hwcr_export.sql
 * Export the results to a CSV File.
 
 ## Manual Adjustments to Export
