@@ -2,6 +2,8 @@
 
 It is the current business process to request data exports every month from the complaint and case management systems.  This process may be replaced in the future with self service access via Metabase.   This page will describe the location of the exports and the process for running and distributing them.
 
+The contents of this page contains information about complaint exports only.   For case management exports see: https://github.com/bcgov/nr-compliance-enforcement-cm/wiki/Data-Exports
+
 ## Location of Exports
 
 The data exports can be found in the /export directory
