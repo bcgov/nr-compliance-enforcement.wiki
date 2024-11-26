@@ -22,14 +22,6 @@ Option 2: Sequential Releases - when there is no active release branches
 
 3) Create the release branch using the convention release/{release-name}
 
-Option 3: Hotfix Releases
-
-1) Checkout the main branch in Visual Studio Code
-
-2) Ensure you have synchronized the latest changes
-
-3) Create the release branch using the convention hotfix/{ticket-number}
-
 # Migration to Test
 
 Precondition: A pull request has been approved and merged into a release branch
@@ -61,6 +53,13 @@ Precondition: A pull request has been approved and merged into a release branch
 ![image](https://github.com/user-attachments/assets/04c44cf7-c1c2-47e4-afc5-ac44364fa2bc)
 
 6) If the next release branch has already been created, rebase the in progress release branch with main from your favorite development tool (I don't believe you can do this from Github).   
+
+# Hotfix Release Process
+
+The hotfix release process is very similar to the regular release process with the following key differences:
+* The hotfix branch is always created off the main branch
+* The hotfix branch is named with the convention hotfix/{ticket-number}
+* The hotfix code will be merged into it's own test environment to allow the regular testing not be interrupted
 
 
 
