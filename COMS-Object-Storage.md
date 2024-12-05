@@ -19,7 +19,7 @@ The following table indicates the mapping that is in place between this applicat
 |                         |                     | dev-dmitri          |                  |8fe1d19f-c00e-41f1-8e9d-29db971a72bc (@dmitri-korin-bcps) |
 |                         |                     | dev                 |                  |b105c416-21cd-44fa-8f5b-175d6ca56e93 (OpenShift PRs)      |
 | Test                    | cedsts              | test                | test             |d8fbfec3-b3fd-4d53-aa19-11172857150a (OpenShift Test)     |
-| Prod                    | TBD                 | prod                | prod             |422da9bc-3d1c-47e6-90ee-a6e7957ce210 (OpenShift Prod)     |
+| Prod                    | cedspr              | prod                | prod             |422da9bc-3d1c-47e6-90ee-a6e7957ce210 (OpenShift Prod)     |
 
 ## Onboarding A New Bucket
 
