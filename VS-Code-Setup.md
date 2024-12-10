@@ -32,6 +32,10 @@ Word Wrap Column:
 - This is a similar setting to the Prettier Line with and should be set to be 120 characters as well
 ![image](https://github.com/bcgov/nr-compliance-enforcement/assets/100624415/aced342c-0bfb-4c0b-9890-3e9e586f3942)
 
+Import module specifier:
+- Set auto import using alias path
+<img width="400" alt="Screenshot 2024-12-10 at 1 34 07 PM" src="https://github.com/user-attachments/assets/9d75c03c-0903-4822-9fac-d88edc52b70f">
+
 
 ### Prettier
 The prettier extension has a number of settings that should be set 
@@ -82,5 +86,7 @@ In this settings fill you'll want to copy and paste the included json into your 
 "[graphql]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode"
 },
+"typescript.preferences.importModuleSpecifier": "non-relative",
+"javascript.preferences.importModuleSpecifier": "non-relative",
 ```
 
