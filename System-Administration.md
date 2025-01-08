@@ -38,4 +38,8 @@ The User Administration page is accessed via the side menu in NatCom
 
 ![image](https://github.com/user-attachments/assets/dbcf8521-6235-4616-b0a1-80894ddec571)
 
+9. (Optional) Change the search criteria to email, press the search button and finally press the download icon to download the user to Keycloak.  You can now close this tab and repeat the search performed in Step 2
+
+![image](https://github.com/user-attachments/assets/8ccc9948-9e4b-43d4-a5a6-25dabbff3dc0)
+
 
