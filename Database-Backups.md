@@ -3,7 +3,7 @@ NatCom now uses the `Crunchy Data Operator` in OpenShift
 
 ## Backups
 
-The `Crunchy Data Operator` uses `pgBackRest as its backup and restore tool to create and manage backups, which are binary in nature (non-human readable)
+The `Crunchy Data Operator` uses `pgBackRest` as its backup and restore tool to create and manage backups, which are binary in nature (non-human readable)
 
 `pgBackRest` will create and push both full and incremental binary backups using a `repository` layout, where multiple equal backups are published to many repositories for redundancy, and these repositories can be backed by different storage solutions. For NatCom we have:
 
