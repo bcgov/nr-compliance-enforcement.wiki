@@ -1,4 +1,35 @@
 # Introduction
+NatCom now uses the `Crunchy Data Operator` in OpenShift
+
+## Backups
+
+The `Crunchy Data Operator` uses `pgBackRest as its backup and restore tool to create and manage backups, which are binary in nature (non-human readable)
+
+`pgBackRest` will create and push both full and incremental binary backups using a `repository` layout, where multiple equal backups are published to many repositories for redundancy, and these repositories can be backed by different storage solutions. For NatCom we have:
+
+- An `S3` [repo](https://console.apps.silver.devops.gov.bc.ca/k8s/ns/c1c7ed-test/cronjobs/postgres-crunchy-test-repo2-full) using the NRS object storage. See [Object Store Connection Details](https://console.apps.silver.devops.gov.bc.ca/k8s/ns/c1c7ed-test/secrets/object-store). The storage path is based on the [repository configuration](https://github.com/bcgov/nr-compliance-enforcement/blob/main/charts/crunchy/values.yaml#L55)
+- A `netapp-file-backup` type PVC [repo](https://console.apps.silver.devops.gov.bc.ca/k8s/ns/c1c7ed-test/cronjobs/postgres-crunchy-test-repo1-full) which has backups managed by the data center. See [Test Backups PVC](https://console.apps.silver.devops.gov.bc.ca/k8s/ns/c1c7ed-test/persistentvolumeclaims/postgres-crunchy-test-repo1) for test namespace backups location
+
+Test Backups S3 Path: `/backups/test/cluster/version`
+Production Backups S3 Path: `/backups/prod/cluster/version`
+
+## Restore Process
+
+To perform a restore, the process is handled by the Operator+Custom Resource Definition control loop in OpenShift, rather than manual/bash scripting.
+
+Updating the [restore stanza](https://github.com/bcgov/nr-compliance-enforcement/blob/main/charts/crunchy/values.yaml#L23) in the crunchydata values file and then synchronizing the manifest changes will trigger a point-in-time restore for the cluster and all of its databases.
+
+Alternatively, you can patch the CRD manually using `oc` eg:
+
+`oc get postgrescluster -oyaml` to view the cluster configuration, and then manually modify the `restore` stanza using `oc edit postgrescluster/<clustername>`
+
+when the CRD change synchronizes, crunchy will begin the [restore process](https://access.crunchydata.com/documentation/postgres-operator/4.6.1/architecture/disaster-recovery/)
+
+Reference: https://access.crunchydata.com/documentation/postgres-operator/4.6.1/architecture/disaster-recovery/
+
+# Legacy Method
+
+> Note: This section is being kept until the bitnami pg instances are fully retired, refer to the crunchy section
 
 Backups are copied over to objectstore by extending the Ministry's existing [backup-container project](https://github.com/bcgov/backup-container) to a [forked project](https://github.com/bcgov/backup-container-compliance-enforcement) (https://github.com/bcgov/backup-container-compliance-enforcement).
 
