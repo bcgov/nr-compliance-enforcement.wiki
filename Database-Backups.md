@@ -11,6 +11,7 @@ The `Crunchy Data Operator` uses `pgBackRest` as its backup and restore tool to 
 - A `netapp-file-backup` type PVC [repo](https://console.apps.silver.devops.gov.bc.ca/k8s/ns/c1c7ed-test/cronjobs/postgres-crunchy-test-repo1-full) which has backups managed by the data center. See [Test Backups PVC](https://console.apps.silver.devops.gov.bc.ca/k8s/ns/c1c7ed-test/persistentvolumeclaims/postgres-crunchy-test-repo1) for test namespace backups location
 
 Test Backups S3 Path: `/backups/test/cluster/version`
+
 Production Backups S3 Path: `/backups/prod/cluster/version`
 
 ## Restore Process
