@@ -16,7 +16,7 @@ Production Backups S3 Path: `/backups/prod/cluster/version`
 
 ## Restore Process
 
-To perform a restore, the process is handled by the Operator+Custom Resource Definition control loop in OpenShift, rather than manual/bash scripting.
+To perform a restore, the process is handled by the Operator+Custom Resource Definition control loop in OpenShift, rather than manual/bash scripting with `psql` and logical backups.
 
 Updating the [restore stanza](https://github.com/bcgov/nr-compliance-enforcement/blob/main/charts/crunchy/values.yaml#L23) in the crunchydata values file and then synchronizing the manifest changes will trigger a point-in-time restore for the cluster and all of its databases.
 
