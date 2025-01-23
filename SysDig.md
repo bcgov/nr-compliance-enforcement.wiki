@@ -12,6 +12,9 @@
 
 https://developer.gov.bc.ca/docs/default/component/platform-developer-docs/docs/app-monitoring/sysdig-monitor-setup-team/#create-sysdig-team-access
 
+# Architecture Overview
+
+![image](https://github.com/user-attachments/assets/5437df36-45b6-4eb1-b67d-3d85a9dc924a)
 
 ***
 # Updating & Adding Alerts
