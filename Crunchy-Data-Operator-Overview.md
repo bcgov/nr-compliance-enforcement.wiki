@@ -43,3 +43,5 @@ A leader outputs:
 GitHub Repository: https://github.com/CrunchyData/postgres-operator
 
 Docs start: https://access.crunchydata.com/documentation/postgres-operator/latest/quickstart
+
+Raft algorithm details and visualization: https://raft.github.io/
