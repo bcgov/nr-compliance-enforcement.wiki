@@ -11,10 +11,10 @@ Links:
 
 The following key-value pairs need to be added to your backend `.env` file, and have been added to the secrets in OC accordingly. Request the sensitive values from a team member.
 
-CEDS_EMAIL=ceds@gov.bc.ca
-CHES_CLIENT_ID=<value>
-CHES_CLIENT_SECRET=<value>
-CHES_TOKEN_ENDPOINT=https://dev.loginproxy.gov.bc.ca/auth/realms/comsvcauth/protocol/openid-connect/token
+CEDS_EMAIL=ceds@gov.bc.ca\
+CHES_CLIENT_ID=<value>\
+CHES_CLIENT_SECRET=<value>\
+CHES_TOKEN_ENDPOINT=https://dev.loginproxy.gov.bc.ca/auth/realms/comsvcauth/protocol/openid-connect/token\n
 CHES_URI=https://ches-dev.api.gov.bc.ca
 
 ## Implementation
