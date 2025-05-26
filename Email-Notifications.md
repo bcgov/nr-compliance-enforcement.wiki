@@ -28,7 +28,8 @@ By default the email notifications are disabled via feature flag in the dev and 
 
 ### Enabling a feature flag
 
-To enable one of the email notification features, run the following with the appropriate feature code:
+To enable one of the email notification features, run the following with the appropriate feature code.\
+**Be sure to set the feature flag back to false and reset the emails back to the appropriate values if necessary.**
 ```
 UPDATE public.feature_agency_xref
 SET active_ind = 'Y'
@@ -43,5 +44,3 @@ WHERE true;
 ```
 to set selective emails, simply set the WHERE clause accordingly.
 - `COLEMAIL` for collaborator email notifications. When testing collaborator emails, the recipient email address is fetched from their keycloak profile via the CSS service, so they cannot be blanketed as with referrals. Be sure to alert any users of the environment that you have enabled the flag so that they don't unknowingly send emails to production users while testing.
-
-**Be sure to set the feature flag back to false and reset the emails back to the appropriate values if necessary.**
