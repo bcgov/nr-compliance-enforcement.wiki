@@ -25,7 +25,7 @@ SET active_ind = 'Y'
 WHERE feature_code = '<feature_code>';
 ```
 where the relevant feature codes are:
-- "REFEMAIL"* for referral email notifications. When testing referral emails you may need to update the email addresses in the database. This can be done selectively (by zone shared inbox for COS and agency shared inbox for the other agencies) or as a blanket to set every email address in the system. To set all emails:
+- "REFEMAIL" for referral email notifications. When testing referral emails you may need to update the email addresses in the database. This can be done selectively (by zone shared inbox for COS and agency shared inbox for the other agencies) or as a blanket to set every email address in the system. To set all emails:
 ```
 UPDATE public.email_reference
 SET email_address = 'ceds@gov.bc.ca'
