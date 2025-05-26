@@ -35,13 +35,13 @@ SET active_ind = 'Y'
 WHERE feature_code = '<feature_code>';
 ```
 where the relevant feature codes are:
-- "REFEMAIL" for referral email notifications. When testing referral emails you may need to update the email addresses in the database. This can be done selectively (by zone shared inbox for COS and agency shared inbox for the other agencies) or as a blanket to set every email address in the system. To set all emails:
+- `REFEMAIL` for referral email notifications. When testing referral emails you may need to update the email addresses in the database. This can be done selectively (by zone shared inbox for COS and agency shared inbox for the other agencies) or as a blanket to set every email address in the system. To set all emails:
 ```
 UPDATE public.email_reference
 SET email_address = 'ceds@gov.bc.ca'
 WHERE true;
 ```
 to set selective emails, simply set the WHERE clause accordingly.
-- "COLEMAIL"** for collaborator email notifications. When testing collaborator emails, the recipient email address is fetched from their keycloak profile via the CSS service, so they cannot be blanketed as with referrals. Be sure to alert any users of the environment that you have enabled the flag so that they don't unknowingly send emails to production users while testing.
+- `COLEMAIL` for collaborator email notifications. When testing collaborator emails, the recipient email address is fetched from their keycloak profile via the CSS service, so they cannot be blanketed as with referrals. Be sure to alert any users of the environment that you have enabled the flag so that they don't unknowingly send emails to production users while testing.
 
 **Be sure to set the feature flag back to false and reset the emails back to the appropriate values if necessary.**
