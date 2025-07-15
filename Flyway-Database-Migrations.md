@@ -47,10 +47,14 @@ ON CONFLICT (agency_code) DO UPDATE SET
     update_utc_timestamp = NOW();
 ```
 
-As an alternative, scripts can be added to R__Create-Test-Data.sql as this script will increment the code table version value that will prompt a redux refresh however this approach should be deprecated.
+** As an alternative, scripts can be added to R__Create-Test-Data.sql as this script will increment the code table version value that will prompt a redux refresh however this approach should be deprecated.
 
-All other DML Operations SHOULD go into a repeatable script following the R__{description} naming convention as this allows for the incremental development and maintenance of data without causing script-bloat where multiple scripts are making successive updates to the same rows of data.
+* Updates to stored procedures should go in a repeatable script {R__{procedure_name}}.sql to ensure that there are not multiple scripts updating the same procedure
 
-Before making a new repeatable script check that a script that doesn't modify this data doesn't already exist as the execution order of the repeatable scripts is not guaranteed.   
+* Before making a new repeatable script check that a script that doesn't modify this data doesn't already exist as the execution order of the repeatable scripts is not guaranteed.   
 
-This process has been built into docker-compose as well as the C&E deployment pipeline.
+* When referencing a table where the primary key column name matches the table name (with or without a suffix like _code), the foreign key column in the referencing table must be given a different name. For code tables this should be done by removing the _code from the foreign key column name (e.g. use case_status instead of case_status_code) This is done in order to prevent Prisma from generating redundant or awkward relation property names and to ensure clean, predictable Prisma models.   
+
+* When creating a logical link between two tables in different schemas the column name should be suffixed with _ref.  In addition, the comment on the column should clearly indicate the schema, table and column the reference is referring to.  This is done in order to clearly indicate a logical cross-schema link, and including the full reference in the column comment ensures clarity and maintainability where foreign key constraints can't be enforced.
+
+* This process has been built into docker-compose as well as the C&E deployment pipeline.
