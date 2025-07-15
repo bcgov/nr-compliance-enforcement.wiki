@@ -21,10 +21,12 @@ Automated database migrations are handled by Flyway.  Here's how Flyway is confi
 
 7. **Best Practices / Conventions**: 
 
-* DDL Operations such as Creating Tables, Altering Tables, etc. MUST go in a new versioned script (V{#.#.#}__{description}) as these operations often cannot be re-run.
-* DML Operations that insert or modify code tables that are stored in redux should go in a repeatable script {R__{table_name}}.sql and be written such that the data will be inserted if it doesn't exist, but updated if it does exist.   See the following example:
+DDL Operations such as Creating Tables, Altering Tables, etc. MUST go in a new versioned script (V{#.#.#}__{description}) as these operations often cannot be re-run.
 
-`---------------------------------
+DML Operations that insert or modify code tables that are stored in redux should go in a repeatable script {R__{table_name}}.sql and be written such that the data will be inserted if it doesn't exist, but updated if it does exist.   See the following example:
+
+`
+---------------------------------
 -- Inserts code table values into the AGENCY_CODE table
 -- or if the Code already exists, updates the data
 ---------------------------------
@@ -50,9 +52,8 @@ ON CONFLICT (agency_code) DO UPDATE SET
 
 As an alternative, scripts can be added to R__Create-Test-Data.sql as this script will increment the code table version value that will prompt a redux refresh however this approach should be deprecated.
 
+All other DML Operations SHOULD go into a repeatable script following the R__{description} naming convention as this allows for the incremental development and maintenance of data without causing script-bloat where multiple scripts are making successive updates to the same rows of data.
 
-* All other DML Operations SHOULD go into a repeatable script following the R__{description} naming convention as this allows for the incremental development and maintenance of data without causing script-bloat where multiple scripts are making successive updates to the same rows of data.
-
-* Before making a new repeatable script check that a script that doesn't modify this data doesn't already exist as the execution order of the repeatable scripts is not guaranteed.   
+Before making a new repeatable script check that a script that doesn't modify this data doesn't already exist as the execution order of the repeatable scripts is not guaranteed.   
 
 This process has been built into docker-compose as well as the C&E deployment pipeline.
