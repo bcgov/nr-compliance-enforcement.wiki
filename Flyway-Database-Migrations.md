@@ -25,12 +25,7 @@ DDL Operations such as Creating Tables, Altering Tables, etc. MUST go in a new v
 
 DML Operations that insert or modify code tables that are stored in redux should go in a repeatable script {R__{table_name}}.sql and be written such that the data will be inserted if it doesn't exist, but updated if it does exist.   See the following example:
 
-`
----------------------------------
--- Inserts code table values into the AGENCY_CODE table
--- or if the Code already exists, updates the data
----------------------------------
-INSERT INTO shared.agency_code (
+`INSERT INTO shared.agency_code (
     agency_code, short_description, long_description, display_order, active_ind, create_user_id, create_utc_timestamp, external_agency_ind
 ) VALUES
     ('PARKS', 'BC Parks', 'BC Parks', 10, TRUE, 'FLYWAY', NOW(), false),
