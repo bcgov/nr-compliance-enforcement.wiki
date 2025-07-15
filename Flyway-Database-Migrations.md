@@ -21,9 +21,38 @@ Automated database migrations are handled by Flyway.  Here's how Flyway is confi
 
 7. **Best Practices / Conventions**: 
 
-* DDL Operations such as Creating Tables, Altering Tables, etc. MUST go in a new versioned script (V{#.#.#}__{description}) as these operations often cannot be re-run.  
-* DML Operations that insert or modify code tables that are stored in redux MUST go in the repeatable script R__Create-Test-Data.sql as this script will increment the code table version value that will prompt a redux refresh.    
+* DDL Operations such as Creating Tables, Altering Tables, etc. MUST go in a new versioned script (V{#.#.#}__{description}) as these operations often cannot be re-run.
+* DML Operations that insert or modify code tables that are stored in redux should go in a repeatable script {R__{table_name}}.sql and be written such that the data will be inserted if it doesn't exist, but updated if it does exist.   See the following example:
+
+`---------------------------------
+-- Inserts code table values into the AGENCY_CODE table
+-- or if the Code already exists, updates the data
+---------------------------------
+INSERT INTO shared.agency_code (
+    agency_code, short_description, long_description, display_order, active_ind, create_user_id, create_utc_timestamp, external_agency_ind
+) VALUES
+    ('PARKS', 'BC Parks', 'BC Parks', 10, TRUE, 'FLYWAY', NOW(), false),
+    ('COS', 'COS', 'Conservation Officer Service', 20, TRUE, 'FLYWAY', NOW(), false),
+    ('EPO', 'CEEB', 'Compliance and Environmental Enforcement Branch', 30, TRUE, 'FLYWAY', NOW(), false),
+    ('ECCC', 'Environment and Climate Change Canada', 'Environment and Climate Change Canada', 40, TRUE, 'FLYWAY', NOW(), true),
+    ('DFO', 'Fisheries and Oceans Canada', 'Fisheries and Oceans Canada', 50, TRUE, 'FLYWAY', NOW(), true),
+    ('NROS', 'Natural Resource Officer Service', 'Natural Resource Officer Service', 60, TRUE, 'FLYWAY', NOW(), true),
+    ('NRS', 'Natural Resource Sector', 'Natural Resource Sector', 70, TRUE, 'FLYWAY', NOW(), true),
+    ('OTH', 'Other', 'Other', 80, TRUE, 'FLYWAY', NOW(), true),
+    ('POL', 'Police', 'Police', 90, TRUE, 'FLYWAY', NOW(), true)
+ON CONFLICT (agency_code) DO UPDATE SET
+    short_description = EXCLUDED.short_description,
+    long_description = EXCLUDED.long_description,
+    display_order = EXCLUDED.display_order,
+    active_ind = EXCLUDED.active_ind,
+    update_user_id = 'FLYWAY',
+    update_utc_timestamp = NOW();`
+
+As an alternative, scripts can be added to R__Create-Test-Data.sql as this script will increment the code table version value that will prompt a redux refresh however this approach should be deprecated.
+
+
 * All other DML Operations SHOULD go into a repeatable script following the R__{description} naming convention as this allows for the incremental development and maintenance of data without causing script-bloat where multiple scripts are making successive updates to the same rows of data.
+
 * Before making a new repeatable script check that a script that doesn't modify this data doesn't already exist as the execution order of the repeatable scripts is not guaranteed.   
 
 This process has been built into docker-compose as well as the C&E deployment pipeline.
