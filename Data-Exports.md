@@ -39,6 +39,15 @@ CM:
 
 After each script is run export the results to a CSV File.
 
+Note the following settings:
+* Encoding should be UTF-8
+* Timestamp pattern should be yyyy-MM-dd HH:mm:ss
+* Insert BOM should be true
+
+In DBeaver these are set as part of the export wizard:
+
+<img width="809" height="613" alt="image" src="https://github.com/user-attachments/assets/9dc04335-5a69-48cd-ab37-370723b1e0a3" />
+
 ## Manual Adjustments to Export
 
 ### COS
