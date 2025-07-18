@@ -69,6 +69,8 @@ At this point you will have 5 CSV files.  The goal is to get them into a single 
 
 ![image](https://github.com/user-attachments/assets/d279b098-4bb1-480b-a4a1-f103bf26e27d)
 
+* Add each csv as a tab to the hwcr csv file.  You should end up with 5 tabs.
+* The ERS tab will require all of the formatting above to be applied, and the remaining tabs will just require the header and column resizing updates
 * Convert the results to an XLSX File as NatComExport_<Month>_<Year>.xlsx
 * Password Protect the XLSX File (See Alec, Neil or Miwa for the scheme).
 
@@ -77,7 +79,7 @@ At this point you will have 5 CSV files.  The goal is to get them into a single 
 
 * Run the merge_exports.py script located in the exports folder to merge both the complaint and the case management exports together.
 * Convert the results to an XLSX File.
-* Password Protect the XLSX File (Scheme TBD).
+* Password Protect the XLSX File (See Alec, Neil or Miwa for the scheme).
 * Resize all the columns so that the whole thing is readable.   This can be done easily by highlighting all columns by clicking at the top left of the sheet, and then double clicking between column A and B.  Note the Alleged Contravener column will need to be shrunk as it free form text.
 * Save the file as <Year>_<Quarter>_NatCom_Export.xlsx
 
