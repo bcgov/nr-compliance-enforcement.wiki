@@ -6,11 +6,9 @@ It is the current business process to request data exports on a scheduled basis 
 
 This process may be replaced in the future with self service access via Metabase.   This page will describe the location of the exports and the process for running and distributing them.
 
-The contents of this page contains information about complaint exports only.   For case management exports see: https://github.com/bcgov/nr-compliance-enforcement-cm/wiki/Data-Exports
-
 ## Location of Exports
 
-The data exports can be found in the /export directory
+The data exports can be found in the /export directory in both the nr-compliance-enforcement and nr-compliance-enforcement-cm folders/repos
 
 ## Connecting to the Production Database 
 
@@ -20,13 +18,26 @@ See https://github.com/bcgov/nr-compliance-enforcement/wiki/Openshift
 
 ### COS
 
+NatCom:
 * Execute cos_hwcr_complaint_export.sql
-* Export the results to a CSV File.
+* Execute cos_ers_complaint_export.sql
+
+CM:
+* Execute cos_assessment_export.sql
+* Execute cos_hwcr_case_export.sql
+* Execute cos_hwcr_equipment_export.sql
+
+After each script is run export the results to a CSV File.
 
 ### CEEB
 
+NatCom:
 * Execute ceeb_complaint_export.sql
-* Export the results to a CSV File.
+
+CM:
+* Execute ceeb_quarterly_case_export.sql
+
+After each script is run export the results to a CSV File.
 
 ## Manual Adjustments to Export
 
