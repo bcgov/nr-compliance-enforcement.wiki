@@ -52,21 +52,26 @@ In DBeaver these are set as part of the export wizard:
 
 ### COS
 
-* Convert the results to an XLSX File.
-* Password Protect the XLSX File (See Alec or Miwa for the scheme).
-* Format the date column (Column C 'Date Logged) to be of type Date in the format YYYY-MM-DD
+At this point you will have 5 CSV files.  The goal is to get them into a single XLSX file and to clean up each sheet a bit.
 
-![image](https://github.com/user-attachments/assets/d279b098-4bb1-480b-a4a1-f103bf26e27d)
-
-* Format the datetime column (Column D 'Incident Datetime) to be of type Custom in the format YYYY-MM-DD hh:mm
-
-![image](https://github.com/user-attachments/assets/36496955-bbfa-4dfe-80ee-06ea0cc486f2)
-
+* Open the HWCR csv file.
+* Apply Bold Formatting to the header row.
 * Resize all the columns so that the whole thing is readable.   This can be done easily by highlighting all columns by clicking at the top left of the sheet, and then double clicking between column A and B
 
 ![image](https://github.com/user-attachments/assets/8953d3c5-484f-4834-8e28-9e489958e1d3)
 
-* Save the file as <Month> <Year> Complaint data.xlsx
+* Format the datetime column (Column F 'Date Logged (PDT/PST)') to be of type Custom in the format YYYY-MM-DD hh:mm
+* Format the datetime column (Column G 'Incident Datetime (PDT/PST')) to be of type Custom in the format YYYY-MM-DD hh:mm
+
+![image](https://github.com/user-attachments/assets/36496955-bbfa-4dfe-80ee-06ea0cc486f2)
+
+* Format the date column (Column M 'Update Logged Date') to be of type Date in the format YYYY-MM-DD
+
+![image](https://github.com/user-attachments/assets/d279b098-4bb1-480b-a4a1-f103bf26e27d)
+
+* Convert the results to an XLSX File as NatComExport_<Month>_<Year>.xlsx
+* Password Protect the XLSX File (See Alec, Neil or Miwa for the scheme).
+
 
 ### CEEB
 
