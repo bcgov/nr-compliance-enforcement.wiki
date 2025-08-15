@@ -44,3 +44,30 @@ Also note that if you're starting this via docker-compose that you'll want the .
   * mount the PVC where the log files are being written
   * navigate to the /mnt/data directory - in this directory there should be a log file for each API, and for each day
   * edit the file of the API you want to expand the window of and add a new line with the new date (all records since this date will be pulled - the system will sort out the duplicates)
+
+# Writing Data to WebEOC
+
+WebEOC has provided an API that we can write to in order to indicate an officer has been assigned to a complaint.  This a REST API and is called from our backend container.   NATS is not involved.
+
+The following entries will need to be added to the backend .env file
+
+* WEBEOC_WRITE_USERNAME="API_ECC_NatCom"
+* WEBEOC_WRITE_PASSWORD=<password>
+* WEBEOC_WRITE_POSITION="API - ECC NatCom"
+* WEBEOC_INCIDENT="Daily Operations"
+* WEBEOC_URL="https://bc.demo.webeocasp.com/bc/api/rest.svc"
+
+## High level process overview
+
+* When a complaint moves from unassigned to assigned construct a message and send to webEOC.
+* The message only has a single parameter "data" which is contains JSON (note when calling via Postman the JSON must be escaped)
+  * "nc_off_assign": "Yes"
+  * "nc_dt_assign": <Current Datetime in UTC e.g. 08/11/2025 18:31:24"
+* Currently a session is created and deleted per assignment - however this is still under discussion at the time of writing this article
+
+## Troubleshooting
+
+* Check backend container logs for errors. 
+* A missed message can be resent via the application by editing the complaint to remove the current assignee and then reassigning that officer to the complaint.
+
+
