@@ -44,6 +44,8 @@ Also note that if you're starting this via docker-compose that you'll want the .
   * mount the PVC where the log files are being written
   * navigate to the /mnt/data directory - in this directory there should be a log file for each API, and for each day
   * edit the file of the API you want to expand the window of and add a new line with the new date (all records since this date will be pulled - the system will sort out the duplicates)
+    * if the last line in the file is: 2025-08-15 17:40:01: Logged 3 Complaint(s)
+    * add the following below it to grab all the complaints from the start of the day:  2025-08-15 00:00:00: Logged 0 Complaint(s)
 
 # Writing Data to WebEOC
 
