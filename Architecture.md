@@ -1,3 +1,4 @@
-The following diagram represents architecture for solution.  Note that this repo provides the components for the OpenShift Silver Cluster.
+The following diagram represents architecture for solution.  
 
-![image](https://github.com/bcgov/nr-compliance-enforcement/assets/19497416/8087f50d-d880-41a2-bd44-f09e5a93e0c2)
+<img width="778" height="988" alt="image" src="https://github.com/user-attachments/assets/0ca267e9-bcfe-4265-aba4-56161b0f69d5" />
+
