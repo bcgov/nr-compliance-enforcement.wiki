@@ -12,6 +12,14 @@ The dev namespace contains sandboxed instances of NatSuite for each PR in GitHub
 
 Argo is used for OpenShift deployments.
 
+
+## Gitops Repo
+
+The gitops repo contains the helm charts to deploy the application to OpenShift.  This is required because Argo (used for our deployment pipeline) only has access to this repo (not the case management repo).  A github action has been setup in the case management repo to update the values file, which will trigger a deployment of the case management application to Emerald.
+
+URL: https://github.com/[bcgov-c/tenant-gitops-f208ae](https://github.com/bcgov-c/tenant-gitops-f208ae)
+
+
 ## Argo
 
 Argo is the gitops component of our pipeline.  Once a pull request is approved in the gitops repo, Argo will see the change and deploy the new images to Emerald.
