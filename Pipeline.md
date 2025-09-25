@@ -37,12 +37,6 @@ Referring to the screenshot below, you'll want to:
 
 ![image](https://github.com/bcgov/nr-compliance-enforcement/assets/37384879/71c532b2-57fc-4b56-83b4-9b99d5147f53)
 
-# Schemaspy
-
-There's a cronjob that will generate a physical database model via Schemaspy.  This is a nightly job that runs in the test environment.  Here's a link to the generated diagram:
-
-https://bcgov.github.io/nr-compliance-enforcement/schemaspy/public/index.html
-
 
 # Pipeline Visualized
 
