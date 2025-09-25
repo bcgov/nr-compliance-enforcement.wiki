@@ -1,6 +1,6 @@
 ## Introduction to adding new users
 
-The current process for adding users to the system is manual.   Portions of this page will eventually be replaced with application functionality. 
+This page is intended for developers. See https://github.com/bcgov/nr-compliance-enforcement/wiki/System-Administration for how to add users via the Natsuite application.
 
 There are 3 steps to adding a user to the NatCom application
 1. Add to Single Sign-on
