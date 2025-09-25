@@ -22,6 +22,17 @@ Option 2: Sequential Releases - when there is no active release branches
 
 3) Create the release branch using the convention release/{release-name}
 
+# Deployment to Dev
+
+1. Create a PR for your change in this repository.
+2. Once approved, this will push changes to the Gitops repo here: https://github.com/[bcgov-c/tenant-gitops-f280ae](https://github.com/bcgov-c/tenant-gitops-f280ae)
+3. This in turn invokes one of the Argo projects here: https://[gitops-shared.apps.emerald.devops.gov.bc.ca](https://gitops-shared.apps.emerald.devops.gov.bc.ca/)
+4. There are 10 slots available in the development environment that can be deployed to.  These slots are referred to as dev-0, dev-1, ..., dev-9.  In order to determine which slot will be used the pipeline will take the last digit of your PR (e.g. for 123 = dev-3; 100 = dev-0 etc.)
+
+Note that in the diagram below, images are automatically copied over from GHCR to Artifactory.  This needs to be done because Github doesn't have a route to the Emerald Cluster, so we can't push images there directly.  Emerald does have access to Artifactory though.
+
+![case management pipeline](https://github.com/bcgov/nr-compliance-enforcement-cm/assets/37384879/63f17a5c-c501-4145-bf89-414c11132383)
+
 # Migration to Test
 
 Feature branches merged to the release branch are deployed to test automatically.
