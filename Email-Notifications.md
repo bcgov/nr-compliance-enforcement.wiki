@@ -9,7 +9,7 @@ Links:
 
 ## Environment Variables and Secrets
 
-The following key-value pairs need to be added to your backend `.env` file, and have been added to the secrets in OC accordingly. Request the sensitive values from a team member.
+The following key-value pairs need to be added to your backend `.env` file, and have been added to the secrets in vault accordingly. Request the sensitive values from a team member.
 ```
 CEDS_EMAIL=ceds@gov.bc.ca
 CHES_CLIENT_ID=<value>
