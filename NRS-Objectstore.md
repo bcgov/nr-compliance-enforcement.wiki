@@ -29,7 +29,7 @@ You can connect to each of these buckets using a tool of your choice (e.g. S3 Br
 1. Open Cyberduck
 2. Click the "Open Connection" icon.  You'll see a dialog box pop up, enter the following information:
 > * Amazon S3 (from the dropdown list at the top)
-> * Server: (stored in OpenShift's secret vault as object-store-host)
-> * Access Key ID: (stored in OpenShift's secret vault as object-store-access-key)
-> * Secret Access Key:  (stored in OpenShift's secret vault as object-store-secret-key)
+> * Server: (stored in secret vault as object-store-host)
+> * Access Key ID: (stored in secret vault as object-store-access-key)
+> * Secret Access Key:  (stored in secret vault as object-store-secret-key)
 3. Click Connect
