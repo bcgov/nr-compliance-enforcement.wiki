@@ -1,9 +1,8 @@
 Automated database migrations are handled by Flyway.  Here's how Flyway is configured for the C&E project:
 
-1. **Configuration**: Flyway is configured to check the [backend/db/migrations](https://github.com/bcgov/nr-compliance-enforcement/tree/main/backend/db/migrations) folder for sql scripts of the format V{#.#.#}__{description}.
-   - The first number is the major version of the application (at the time of writing this article we are still working on MVP aka version 0)
+1. **Configuration**: Flyway is configured to check the migration-<schema> folders for sql scripts of the format V{#.#}__{description}.
+   - The first number is the major version of the application (at the time of writing this article we are currently on version 1)
    - The second number is the number of the current sprint
-   - The third number is an incremental number for builds within the sprint
 
 2. **Version Control**: Flyway maintains a table named "flyway_schema_history" to keep track of the applied migrations.
 
@@ -47,11 +46,11 @@ ON CONFLICT (agency_code) DO UPDATE SET
     update_utc_timestamp = NOW();
 ```
 
-** As an alternative, scripts can be added to R__Create-Test-Data.sql as this script will increment the code table version value that will prompt a redux refresh however this approach should be deprecated.
+* Updates to stored procedures should go in a repeatable script {R__function_{procedure_name}}.sql to ensure that there are not multiple scripts updating the same procedure
 
-* Updates to stored procedures should go in a repeatable script {R__{procedure_name}}.sql to ensure that there are not multiple scripts updating the same procedure
+* Data used for testing should go in a repeatable script {R__data_{descriptionme}}.sql and go in the test-only-migrations folder which is run against dev and test environments.
 
-* Before making a new repeatable script check that a script that doesn't modify this data doesn't already exist as the execution order of the repeatable scripts is not guaranteed.   
+* Before making a new repeatable script check that a script that doesn't modify this data doesn't already exist as the execution order of the repeatable scripts is not guaranteed.
 
 * When referencing a table where the primary key column name matches the table name (with or without a suffix like _code), the foreign key column in the referencing table must be given a different name. For code tables this should be done by removing the _code from the foreign key column name (e.g. use case_status instead of case_status_code) This is done in order to prevent Prisma from generating redundant or awkward relation property names and to ensure clean, predictable Prisma models.   
 
