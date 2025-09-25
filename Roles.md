@@ -11,4 +11,5 @@ The following table describes the roles in the system
 | CEEB Section Head           | Given to CEEB Section Heads.                               | Not in use.                              |
 | COS Administrator           | Not in use.                                                | Not in use.                              |
 | TEMPORARY TEST ADMIN        | Given to Natcom System Administators                       | Ability to access user management screen |
+| SECTOR                      | Given to users that operate at the NRS Sector level        | Ability to view sector tab only          |
 
