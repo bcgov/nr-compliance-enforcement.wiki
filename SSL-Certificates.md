@@ -16,7 +16,7 @@ The following instructions are done on a Mac, though the same commands should wo
 # Apply SSL Cert
  
 1. Once the certificate is generated, you'll get a certificate and a L1K Chain.txt file.
-2. Log into OpenShift and navigate to the production Vanity URL (https://console.apps.silver.devops.gov.bc.ca/k8s/ns/c1c7ed-prod/routes/natcomplaints-vanity)
+2. Log into OpenShift and navigate to the production Vanity URL 
 3. Edit the route.
 4. Copy and paste the generated cert in the route's certificate field.
 5. Copy and paste the key in the route's private key field.
