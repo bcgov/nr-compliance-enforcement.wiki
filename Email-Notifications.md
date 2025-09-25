@@ -31,14 +31,14 @@ By default the email notifications are disabled via feature flag in the dev and 
 To enable one of the email notification features, run the following with the appropriate feature code.\
 **Be sure to set the feature flag back to false and reset the emails back to the appropriate values if necessary.**
 ```
-UPDATE public.feature_agency_xref
+UPDATE complaint.feature_agency_xref
 SET active_ind = 'Y'
 WHERE feature_code = '<feature_code>';
 ```
 where the relevant feature codes are:
 - `REFEMAIL` for referral email notifications. When testing referral emails you may need to update the email addresses in the database. This can be done selectively (by zone shared inbox for COS and agency shared inbox for the other agencies) or as a blanket to set every email address in the system. To set all emails:
 ```
-UPDATE public.email_reference
+UPDATE complaint.email_reference
 SET email_address = 'ceds@gov.bc.ca'
 WHERE true;
 ```
