@@ -48,7 +48,7 @@ ON CONFLICT (agency_code) DO UPDATE SET
 
 * Updates to stored procedures should go in a repeatable script {R__function_{procedure_name}}.sql to ensure that there are not multiple scripts updating the same procedure
 
-* Data used for testing should go in a repeatable script {R__data_{descriptionme}}.sql and go in the test-only-migrations folder which is run against dev and test environments.
+* Data used for testing should go in a repeatable script {R__data_{description}}.sql and go in the test-only-migrations folder which is run against dev and test environments.
 
 * Before making a new repeatable script check that a script that doesn't modify this data doesn't already exist as the execution order of the repeatable scripts is not guaranteed.
 
