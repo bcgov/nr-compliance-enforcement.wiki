@@ -76,4 +76,9 @@ The following entries will need to be added to the backend .env file
 * Check backend container logs for errors. 
 * A missed message can be resent via the application by editing the complaint to remove the current assignee and then reassigning that officer to the complaint.
 
+## WebEOC URL (Dev/Test)
+
+* https://bc.demo.webeocasp.com/bc/samlsso
+
+
 
