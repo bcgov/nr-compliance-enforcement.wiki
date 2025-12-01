@@ -42,4 +42,4 @@
 * Mutations should be named <verb><Noun> (e.g. createInvestigation, addContravention) 
 
 # Further Guidance
-* NRM Data Modelling Guide
+* NRM Data Modelling Standards
