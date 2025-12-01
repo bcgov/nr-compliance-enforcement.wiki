@@ -32,10 +32,13 @@
 ## Additional standards
 * Primary keys for user entered data must be guids and named <table_name>_guid
 * If a column is referencing a Primary Key in another schema or database the column name should be suffixed with _ref
-* 
-
 
 
 # Source Code
+
+## GQL Standards
+* Functions (Queries and Mutations), types and inputs should all be in their own separate files
+* Queries should be named using Nouns, singular form for queries that return a single record (e.g. Investigation) and plural for queries that return many records (e.g. Investigations).
+* Mutations should be named <verb><Noun> (e.g. createInvestigation, addContravention) 
 
 # Further Guidance
