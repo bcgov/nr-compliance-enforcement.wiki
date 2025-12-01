@@ -31,6 +31,9 @@ Referring to the screenshot below, you'll want to:
 
 
 # Pipeline Visualized
+[![nr-ce-pipeline](https://github.com/user-attachments/assets/bb4399be-4162-4175-816c-fecaf7ac0931)](https://github.com/user-attachments/assets/bb4399be-4162-4175-816c-fecaf7ac0931)
+
+
 
 <img width="2171" height="1371" alt="nr-ce-pipeline drawio" src="https://github.com/user-attachments/assets/bb4399be-4162-4175-816c-fecaf7ac0931" />
 
