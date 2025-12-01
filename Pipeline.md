@@ -1,14 +1,6 @@
 # Introduction
 
-There are two methods of deploying to test and production: **releases** and **hotfixes**. A **release** is a planned update containing multiple features and fixes in a sprint. A **hotfix** is employed to fix a bug in production without affecting an ongoing release that may be in test. Both approaches create a new test instance, allowing users to test the hotfix independently of any release in test.
-
-# Hotfix
-
-To create a hotfix, start by branching off the hotfix branch. For example, if there is a Jira issue named `CE-999` that requires a hotfix, create the branch `hotfix/ce-999` in GitHub.
-
-Creating a pull request (PR) for this into the `main` branch will deploy an instance of the hotfix in the **DEV Namespace** in OpenShift. Once ready, you can promote it to test through an approval step in GitHub actions.
-
-Merging the hotfix branch into `main` triggers the request to promote the hotfix to production. This requires an approval step by **Alec**, **Scarlett**, or **Barrett** via GitHub actions (see deployment section below).
+There are two methods of deploying to test and production: **releases**. A **release** is a planned update containing multiple features and fixes in a sprint.
 
 # Releases
 
@@ -40,7 +32,5 @@ Referring to the screenshot below, you'll want to:
 
 # Pipeline Visualized
 
-To be updated to reflect release and hotfix actions
-
-![C E Pipeline_2024-01-19_19-36-56](https://github.com/bcgov/nr-compliance-enforcement/assets/37384879/3fc426db-b2fd-4137-b0c6-7092766c8fbf)
+<img width="2171" height="1371" alt="nr-ce-pipeline drawio" src="https://github.com/user-attachments/assets/bb4399be-4162-4175-816c-fecaf7ac0931" />
 
