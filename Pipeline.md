@@ -1,34 +1,25 @@
-# Introduction
-
-There are two methods of deploying to test and production: **releases**. A **release** is a planned update containing multiple features and fixes in a sprint.
-
 # Releases
 
 A release is the standard process for promoting features from **dev** to **test**, and then to **production**. To create a release, start by creating a branch (off of `main`) named `/release/{release_name}` (e.g., `/release/2.12`, following the numbering naming convention).
 
 All feature branches for the release should be branched off of the release branch, such as `/release/2.12/ce-123`.
 
-Creating a PR of your feature branch into the release branch will automatically deploy to the **DEV** environment in OpenShift. Once the PR is approved and merged, it automatically triggers a deployment to the **TEST** environment.
-
-After the promotion to test, a release candidate is queued up for production. Migrating to production requires an authorized person to approve the promotion via GitHub actions.
-
 # Deployments
 
-To deploy to test (or prod) you'll want to find the latest "merge to main" [action in github](https://github.com/bcgov/nr-compliance-enforcement/actions).  It will have a clock icon next to it (see screenshot below).
+**Dev**
+Creating a PR of your feature branch into the release branch will automatically deploy to the **DEV** environment in OpenShift. 
 
-![image](https://github.com/bcgov/nr-compliance-enforcement/assets/37384879/c8c9a0be-e95a-45ed-b3ee-35c3328a878d)
+**Test**
+Once the PR is approved and merged, it automatically triggers a deployment to the **TEST** environment.
 
+**Prod**
+Deployment to Production is a two step process
 
-Click that action and you'll see a screen that will allow you to review deployments.  
+1) Create a PR to merge the release branch into main.  
 
-Referring to the screenshot below, you'll want to:
-1. Click the "review deployments" button
-2. Check the "test" checkbox (prod is displayed in the screenshot, but you'll only see test)
-3. Click the "Approve and deploy" button.
-4. Then watch it migrate to test! (edited)
+2) Once the PR is reviewed and approved launch the 'Release to Production' GitHub action.   This action takes a single parameter, the name of the release branch (e.g. `release/2.12`)
 
-![image](https://github.com/bcgov/nr-compliance-enforcement/assets/37384879/71c532b2-57fc-4b56-83b4-9b99d5147f53)
-
+<img width="1320" height="614" alt="image" src="https://github.com/user-attachments/assets/24f8e029-0e26-4ed6-a174-a72a879f3888" />
 
 # Pipeline Visualized
 [![nr-ce-pipeline](https://github.com/user-attachments/assets/ae34cf54-d335-4fef-8c30-c737cf373a75)](https://github.com/user-attachments/assets/ae34cf54-d335-4fef-8c30-c737cf373a75)
