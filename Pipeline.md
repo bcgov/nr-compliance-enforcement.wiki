@@ -7,12 +7,15 @@ All feature branches for the release should be branched off of the release branc
 # Deployments
 
 **Dev**
+
 Creating a PR of your feature branch into the release branch will automatically deploy to the **DEV** environment in OpenShift. 
 
 **Test**
+
 Once the PR is approved and merged, it automatically triggers a deployment to the **TEST** environment.
 
 **Prod**
+
 Deployment to Production is a two step process
 
 1) Create a PR to merge the release branch into main.  
