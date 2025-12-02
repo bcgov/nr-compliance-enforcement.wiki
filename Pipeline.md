@@ -4,11 +4,11 @@ There are two methods of deploying to test and production: **releases**. A **rel
 
 # Releases
 
-A release is the standard process for promoting features from **dev** to **test**, and then to **production**. To create a release, start by creating a branch (off of `main`) named `/release/{release_name}` (e.g., `/release/orca`, following the animal naming convention).
+A release is the standard process for promoting features from **dev** to **test**, and then to **production**. To create a release, start by creating a branch (off of `main`) named `/release/{release_name}` (e.g., `/release/2.12`, following the numbering naming convention).
 
-All feature branches for the release should be branched off of the release branch, such as `/release/orca/ce-123`.
+All feature branches for the release should be branched off of the release branch, such as `/release/2.12/ce-123`.
 
-Creating a PR of your feature branch into the release branch will automatically deploy to the **DEV** environment in OpenShift. Once the PR is approved and merged, it triggers a deployment to the **TEST** environment, requiring approval by **Alec**, **Scarlett**, or **Barrett** (see deployment section below).
+Creating a PR of your feature branch into the release branch will automatically deploy to the **DEV** environment in OpenShift. Once the PR is approved and merged, it automatically triggers a deployment to the **TEST** environment.
 
 After the promotion to test, a release candidate is queued up for production. Migrating to production requires an authorized person to approve the promotion via GitHub actions.
 
