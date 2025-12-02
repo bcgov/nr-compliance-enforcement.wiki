@@ -16,13 +16,19 @@ Once the PR is approved and merged, it automatically triggers a deployment to th
 
 **Prod**
 
-Deployment to Production is a two step process
+Deployment to Production is a multi step process:
 
 1) Create a PR to merge the release branch into main.  
 
 2) Once the PR is reviewed and approved launch the 'Release to Production' GitHub action.   This action takes a single parameter, the name of the release branch (e.g. `release/2.12`)
 
 <img width="1320" height="614" alt="image" src="https://github.com/user-attachments/assets/24f8e029-0e26-4ed6-a174-a72a879f3888" />
+
+3) This step may be automated in the future.  Issue a commit to the gitops repo updating the .outputs/values-prod file with the tag that resulted from the previous step.  The tag is the number of the last pull request deployed to the test environment and can be confirmed by reviewing the versions of any artifact in github:
+
+<img width="1920" height="1032" alt="image" src="https://github.com/user-attachments/assets/3c725013-7d00-4ea4-ab16-cf56240e8de8" />
+
+4) Review the diff in argo and manually start the production sync. 
 
 # Pipeline Visualized
 [![nr-ce-pipeline](https://github.com/user-attachments/assets/ae34cf54-d335-4fef-8c30-c737cf373a75)](https://github.com/user-attachments/assets/ae34cf54-d335-4fef-8c30-c737cf373a75)
