@@ -31,4 +31,4 @@ Referring to the screenshot below, you'll want to:
 
 
 # Pipeline Visualized
-[![nr-ce-pipeline](https://github.com/user-attachments/assets/bb4399be-4162-4175-816c-fecaf7ac0931)](https://github.com/user-attachments/assets/bb4399be-4162-4175-816c-fecaf7ac0931)
+[![nr-ce-pipeline](https://github.com/user-attachments/assets/ae34cf54-d335-4fef-8c30-c737cf373a75)](https://github.com/user-attachments/assets/ae34cf54-d335-4fef-8c30-c737cf373a75)
