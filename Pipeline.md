@@ -26,7 +26,7 @@ Deployment to Production is a multi step process:
 
 3) This step may be automated in the future.  Issue a commit to the gitops repo updating the .outputs/values-prod file with the tag that resulted from the previous step.  The tag is the number of the last pull request deployed to the test environment and can be confirmed by reviewing the versions of any artifact in github:
 
-<img width="1920" height="1032" alt="image" src="https://github.com/user-attachments/assets/3c725013-7d00-4ea4-ab16-cf56240e8de8" />
+<img width="993" height="91" alt="image" src="https://github.com/user-attachments/assets/846666ca-6ecd-42a0-a864-de623a9cf5cb" />
 
 4) Review the diff in argo and manually start the production sync. 
 
