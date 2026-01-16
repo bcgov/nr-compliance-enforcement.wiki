@@ -18,8 +18,12 @@ The following table indicates the mapping that is in place between this applicat
 |                         |                     | dev-scarlett        |                  |f940c6ce-ff9e-4cd3-a197-5fa928718a83 (@scarlett-truong)   |
 |                         |                     | dev-dmitri          |                  |8fe1d19f-c00e-41f1-8e9d-29db971a72bc (@dmitri-korin-bcps) |
 |                         |                     | dev                 |                  |b105c416-21cd-44fa-8f5b-175d6ca56e93 (OpenShift PRs)      |
+|                         |                     | secure-temp-dev     |                  |30b4bb19-146c-458a-ba4d-95adeabd6906 (OpenShift PRs)      |
 | Test                    | cedsts              | test                | test             |d8fbfec3-b3fd-4d53-aa19-11172857150a (OpenShift Test)     |
+|                         | dedsde              | secure-temp-test    | test             |6025b5ae-82df-47f7-a9d2-7062296518fb (OpenShift Test)     |
 | Prod                    | cedspr              | prod                | prod             |422da9bc-3d1c-47e6-90ee-a6e7957ce210 (OpenShift Prod)     |
+
+Note that secure storage is temporarily in S3 during development until a secure S3 is ready to deploy
 
 ## Onboarding A New Bucket
 
