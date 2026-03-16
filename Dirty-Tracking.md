@@ -16,6 +16,8 @@ The system intercepts two types of navigation:
 
 Dirty state bubbles up from leaf components to the top-level component that owns `useUnsavedChangesWarning`. Each level aggregates its children's dirty state and passes the combined result up to its parent.
 
+Each component is responsible for indicating if the form is dirty or clean, although in some cases (e.g. Modals) the clean state can be derived by user actions.
+
 ---
 
 ## Quick Reference
