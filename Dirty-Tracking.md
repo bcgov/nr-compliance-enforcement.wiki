@@ -24,12 +24,16 @@ Each component is responsible for indicating if the form is dirty or clean, alth
 
 | Scenario | Hook | Clear dirty on save/cancel |
 |---|---|---|
-| Top-level page with TanStack form | `useUnsavedChangesWarning(isDirty)` | `allowNavigation()` before `navigate()` |
-| Top-level page with legacy form | `useFormDirtyState()` + `useUnsavedChangesWarning(isAnyDirty)` | `allowNavigation()` before `navigate()` |
-| Child component bubbling to parent | `useFormDirtyState(onDirtyChange)` | `onDirtyChange?.(0, false)` |
+| Top-level page with TanStack form | `useUnsavedChangesWarning(isDirty)` | `form.reset()` |
+| Top-level page with legacy form | `useFormDirtyState()` + `useUnsavedChangesWarning(isAnyDirty)` | `markClean()` |
+| Child component bubbling to parent | `useFormDirtyState(onDirtyChange)` | `markClean()` |
 | Intermediate aggregator | `useFormDirtyState(onDirtyChange)` + `handleChildDirtyChange` | Handled by children |
 | Redux modal | `useModalDirtyWarning()` in parent, `useFormDirtyState(onDirtyChange)` in modal | `onDirtyChange?.(0, false)` + use `submit()` not `close()` |
 
+### Exceptions
+
+- Use `allowNavigation()` before `navigate()` when the component needs to programmatically navigate after save/cancel (e.g. `CaseEdit`) since `form.reset()` and `markClean()` are async and won't propagate before navigation fires
+- Use `onDirtyChange?.(0, false)` directly when a component unmounts before the `useEffect` cleanup can fire (rare, mainly in modals)
 ---
 
 ## Page-Level Forms
