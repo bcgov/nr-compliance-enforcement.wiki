@@ -24,7 +24,7 @@ Each component is responsible for indicating if the form is dirty or clean, alth
 
 | Scenario | Hook | Clear dirty on save/cancel |
 |---|---|---|
-| Top-level page with TanStack form | `useUnsavedChangesWarning(isDirty)` | `form.reset()` |
+| Top-level page with TanStack form | `useUnsavedChangesWarning(isDirty)` | `markClean()` |
 | Top-level page with legacy form | `useFormDirtyState()` + `useUnsavedChangesWarning(isAnyDirty)` | `markClean()` |
 | Child component bubbling to parent | `useFormDirtyState(onDirtyChange)` | `markClean()` |
 | Intermediate aggregator | `useFormDirtyState(onDirtyChange)` + `handleChildDirtyChange` | Handled by children |
