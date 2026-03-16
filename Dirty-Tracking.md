@@ -52,13 +52,6 @@ If the component is the **top-level owner** of the warning, pass `isDirty` direc
 const { allowNavigation } = useUnsavedChangesWarning(isDirty);
 ```
 
-If the component needs to **bubble dirty state up to a parent**, use a `useEffect`:
-```typescript
-useEffect(() => {
-  onDirtyChange?.(0, isDirty);
-}, [isDirty]);
-```
-
 #### ⚠️ Avoid False Positives on Load
 
 If you use `setFieldValue` in a `useEffect` to populate edit mode defaults, reset the field metadata immediately after to prevent the form from being marked dirty on load:
