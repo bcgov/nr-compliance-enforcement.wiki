@@ -28,7 +28,7 @@ Each component is responsible for indicating if the form is dirty or clean, alth
 | Top-level page with legacy form | `useFormDirtyState()` + `useUnsavedChangesWarning(isAnyDirty)` | `markClean()` |
 | Child component bubbling to parent | `useFormDirtyState(onDirtyChange)` | `markClean()` |
 | Intermediate aggregator | `useFormDirtyState(onDirtyChange)` + `handleChildDirtyChange` | Handled by children |
-| Redux modal | `useModalDirtyWarning()` in parent, `useFormDirtyState(onDirtyChange)` in modal | `onDirtyChange?.(0, false)` + use `submit()` not `close()` |
+| Redux modal | `useModalDirtyWarning()` in parent, `useFormDirtyState(onDirtyChange)` in modal | `markClean()` + use `submit()` not `close()` |
 
 ### Exceptions
 
