@@ -27,7 +27,6 @@ Each component is responsible for indicating if the form is dirty or clean, alth
 | Top-level page with TanStack form | `useUnsavedChangesWarning(isDirty)` | `markClean()` |
 | Top-level page with legacy form | `useFormDirtyState()` + `useUnsavedChangesWarning(isAnyDirty)` | `markClean()` |
 | Child component bubbling to parent | `useFormDirtyState(onDirtyChange)` | `markClean()` |
-| Intermediate aggregator | `useFormDirtyState(onDirtyChange)` + `handleChildDirtyChange` | Handled by children |
 | Redux modal | `useModalDirtyWarning()` in parent, `useFormDirtyState(onDirtyChange)` in modal | `markClean()` + use `submit()` not `close()` |
 
 ### Exceptions
@@ -143,30 +142,6 @@ The child index is always controlled by the **parent** via the wrapper. Inside t
 ```typescript
 // Child - index 0 is ignored, parent controls the actual index
 const { markDirty } = useFormDirtyState(onDirtyChange);
-```
-
-### Intermediate Aggregator Components
-
-If you have a component that sits between the top-level and leaf components (e.g. `HWCROutcomeReport`), it needs its own `useFormDirtyState` instance to properly aggregate its children rather than passing `onDirtyChange` straight through:
-```typescript
-// ❌ Wrong - passes onDirtyChange straight through, children overwrite each other
-const HWCROutcomeReport = ({ onDirtyChange }) => (
-  <>
-    <HWCRAssessments onDirtyChange={onDirtyChange} />
-    <HWCRPreventions onDirtyChange={onDirtyChange} />
-  </>
-);
-
-// ✅ Correct - aggregates children, bubbles combined result to parent
-const HWCROutcomeReport = ({ onDirtyChange }) => {
-  const { handleChildDirtyChange } = useFormDirtyState(onDirtyChange);
-  return (
-    <>
-      <HWCRAssessments onDirtyChange={(_, isDirty) => handleChildDirtyChange(0, isDirty)} />
-      <HWCRPreventions onDirtyChange={(_, isDirty) => handleChildDirtyChange(1, isDirty)} />
-    </>
-  );
-};
 ```
 
 ---
