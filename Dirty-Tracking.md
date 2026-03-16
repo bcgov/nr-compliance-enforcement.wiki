@@ -33,7 +33,7 @@ Each component is responsible for indicating if the form is dirty or clean, alth
 ### Exceptions
 
 - Use `allowNavigation()` before `navigate()` when the component needs to programmatically navigate after save/cancel (e.g. `CaseEdit`) since `form.reset()` and `markClean()` are async and won't propagate before navigation fires
-- Use `onDirtyChange?.(0, false)` directly when a component unmounts before the `useEffect` cleanup can fire (rare, mainly in modals)
+- Use `onDirtyChange?.(0, false)` directly when a component unmounts before the `useEffect` cleanup can fire (rare)
 ---
 
 ## Page-Level Forms
