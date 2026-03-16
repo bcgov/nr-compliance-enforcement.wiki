@@ -18,6 +18,18 @@ Dirty state bubbles up from leaf components to the top-level component that owns
 
 ---
 
+## Quick Reference
+
+| Scenario | Hook | Clear dirty on save/cancel |
+|---|---|---|
+| Top-level page with TanStack form | `useUnsavedChangesWarning(isDirty)` | `allowNavigation()` before `navigate()` |
+| Top-level page with legacy form | `useFormDirtyState()` + `useUnsavedChangesWarning(isAnyDirty)` | `allowNavigation()` before `navigate()` |
+| Child component bubbling to parent | `useFormDirtyState(onDirtyChange)` | `onDirtyChange?.(0, false)` |
+| Intermediate aggregator | `useFormDirtyState(onDirtyChange)` + `handleChildDirtyChange` | Handled by children |
+| Redux modal | `useModalDirtyWarning()` in parent, `useFormDirtyState(onDirtyChange)` in modal | `onDirtyChange?.(0, false)` + use `submit()` not `close()` |
+
+---
+
 ## Page-Level Forms
 
 ### TanStack Forms
@@ -265,12 +277,3 @@ const handleSubmit = () => {
 
 ---
 
-## Quick Reference
-
-| Scenario | Hook | Clear dirty on save/cancel |
-|---|---|---|
-| Top-level page with TanStack form | `useUnsavedChangesWarning(isDirty)` | `allowNavigation()` before `navigate()` |
-| Top-level page with legacy form | `useFormDirtyState()` + `useUnsavedChangesWarning(isAnyDirty)` | `allowNavigation()` before `navigate()` |
-| Child component bubbling to parent | `useFormDirtyState(onDirtyChange)` | `onDirtyChange?.(0, false)` |
-| Intermediate aggregator | `useFormDirtyState(onDirtyChange)` + `handleChildDirtyChange` | Handled by children |
-| Redux modal | `useModalDirtyWarning()` in parent, `useFormDirtyState(onDirtyChange)` in modal | `onDirtyChange?.(0, false)` + use `submit()` not `close()` |
