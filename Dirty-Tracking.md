@@ -64,7 +64,7 @@ useEffect(() => {
 
 #### ⚠️ Clearing Dirty State on Save/Cancel
 
-After a successful save or cancel, call `allowNavigation()` before `navigate()` — do NOT rely on `form.reset()` or `markClean()` as React state updates are async and won't propagate before navigation fires:
+After a successful save or cancel, call `allowNavigation()` before `navigate()` if React Router navigation is required:
 ```typescript
 const { allowNavigation } = useUnsavedChangesWarning(isDirty);
 
@@ -73,13 +73,15 @@ onSuccess: () => {
   allowNavigation();
   navigate(`/some/path`);
 }
+```
 
-// In your cancel handler:
-const confirmCancel = () => {
-  allowNavigation();
-  form.reset();
-  navigate(`/some/path`);
-};
+Otherwise use markClean() to allow the submission to happen without a warning
+
+```typescript
+  const handleSubmit = async () => {
+    await form.handleSubmit();
+    markClean();
+  };
 ```
 
 ---
