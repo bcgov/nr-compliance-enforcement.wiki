@@ -20,6 +20,7 @@ The following table indicates the mapping that is in place between this applicat
 |                         |                     | dev                 |                  |b105c416-21cd-44fa-8f5b-175d6ca56e93 (OpenShift PRs)      |
 |                         |                     | secure-temp-dev     |                  |30b4bb19-146c-458a-ba4d-95adeabd6906 (OpenShift PRs)      |
 | Test                    | cedsts              | test                | test             |d8fbfec3-b3fd-4d53-aa19-11172857150a (OpenShift Test)     |
+| Dev Secure              | cedsde              | dev                 | dev              |72cc9263-befb-4eef-a07b-0f87acb4abae (OpenShift Dev)      |
 |                         | dedsde              | secure-temp-test    | test             |6025b5ae-82df-47f7-a9d2-7062296518fb (OpenShift Test)     |
 | Prod                    | cedspr              | prod                | prod             |422da9bc-3d1c-47e6-90ee-a6e7957ce210 (OpenShift Prod)     |
 
