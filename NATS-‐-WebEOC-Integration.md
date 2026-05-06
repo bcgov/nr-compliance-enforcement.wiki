@@ -1,6 +1,6 @@
 # Reading Data from WebEOC
 
-Integration with WebEOC is provided via the WebEOC component and the NATS container for integrating complaint data entered in the WebEOC system into NatCom.
+Integration with WebEOC is provided via the WebEOC component and the NATS container for integrating complaint data entered in the WebEOC system into NatSuite.
 
 To start the NATS container, issue the command `docker-compose up nats`
 
