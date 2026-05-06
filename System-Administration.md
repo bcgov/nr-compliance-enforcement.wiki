@@ -1,10 +1,10 @@
 # Access to page
 
-The User Administration page is accessed via the side menu in NatCom
+The User Administration page is accessed via the side menu in NatSuite
 
 ![image](https://github.com/user-attachments/assets/43c575cb-612f-4d22-a951-293551f490ac)
 
-# Adding a User to NatCom
+# Adding a User to NatSuite
 
 1. Press the "Add new user button"
 
