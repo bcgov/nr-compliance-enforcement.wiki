@@ -1,11 +1,11 @@
 # Introduction
-NatCom now uses the `Crunchy Data Operator` in OpenShift
+NatSuite now uses the `Crunchy Data Operator` in OpenShift
 
 ## Backups
 
 The `Crunchy Data Operator` uses `pgBackRest` as its backup and restore tool to create and manage backups, which are binary in nature (non-human readable)
 
-`pgBackRest` will create and push both full and incremental binary backups using a `repository` layout, where multiple equal backups are published to many repositories for redundancy, and these repositories can be backed by different storage solutions. For NatCom we have:
+`pgBackRest` will create and push both full and incremental binary backups using a `repository` layout, where multiple equal backups are published to many repositories for redundancy, and these repositories can be backed by different storage solutions. For NatSuite we have:
 
 - An `S3` [repo](https://console.apps.silver.devops.gov.bc.ca/k8s/ns/c1c7ed-test/cronjobs/postgres-crunchy-test-repo2-full) using the NRS object storage. See [Object Store Connection Details](https://console.apps.silver.devops.gov.bc.ca/k8s/ns/c1c7ed-test/secrets/object-store). The storage path is based on the [repository configuration](https://github.com/bcgov/nr-compliance-enforcement/blob/main/charts/crunchy/values.yaml#L55)
 - A `netapp-file-backup` type PVC [repo](https://console.apps.silver.devops.gov.bc.ca/k8s/ns/c1c7ed-test/cronjobs/postgres-crunchy-test-repo1-full) which has backups managed by the data center. See [Test Backups PVC](https://console.apps.silver.devops.gov.bc.ca/k8s/ns/c1c7ed-test/persistentvolumeclaims/postgres-crunchy-test-repo1) for test namespace backups location
