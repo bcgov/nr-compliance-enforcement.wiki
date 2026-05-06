@@ -30,7 +30,7 @@ Environment-Variables)*
 
 ![image](https://github.com/user-attachments/assets/9db545c5-0491-45e7-a1a6-b1aed33395cb)
 
-## Add yourself to the NatCom Database
+## Add yourself to the NatSuite Database
 
 The following tables need to have records inserted:
 * person
@@ -118,7 +118,7 @@ See [COMS Section](https://github.com/bcgov/nr-compliance-enforcement/wiki/COMS-
 
 The following COMS API calls are required to setup a user:
 
-* GET /user -- Find their internal COMS user GUID.  This will not return any data until COMS "knows" about the user.  In other words, the user has to log into NatCOM first for this search to return any data.   The following parameters are recommended.
+* GET /user -- Find their internal COMS user GUID.  This will not return any data until COMS "knows" about the user.  In other words, the user has to log into NatSuite first for this search to return any data.   The following parameters are recommended.
     * lastName - the last name of the user you wish to search
     * firstName (optional) - the first name of the user you with to search
 
