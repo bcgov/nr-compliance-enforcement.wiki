@@ -2,9 +2,9 @@
 
 * The province has multiple time zones
 * There are multiple scenarios when handling dates and times that need to be considered
-** User enters a standalone date (e.g. Outcome date, Assessment date)
-** User enters a date with a time (e.g. Incident date/time, Discovery date/time)
-** System enters a date with a time (e.g. Created/Updated timestamps)
+  * User enters a standalone date (e.g. Outcome date, Assessment date)
+  * User enters a date with a time (e.g. Incident date/time, Discovery date/time)
+  * System enters a date with a time (e.g. Created/Updated timestamps)
 * Dates are a key field for both monthly reports and for list filters
 
 ## Standalone dates
