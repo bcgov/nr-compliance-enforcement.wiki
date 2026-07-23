@@ -14,7 +14,9 @@
 * Should use DateTime custom scalar for GQL.
 * Should be able to be stored and displayed to the user without requiring special conversion.
 
-Note: These dates are up to the discretion of the officer.   For example if outcome is recorded at 12:15 am Mountain Time on the night of July 1st the date would be recorded as July 1st by the officer even though in parts of BC at that exact moment it was still June 30th and therefore it would be EXCLUDED from any Provincial level reporting.
+Note: These dates are up to the discretion of the officer.   For example if outcome is recorded at 12:15 am Mountain Time on the night of July 1st the date would be recorded as July 1st by the officer even though in parts of BC at that exact moment it was still June 30th.
+
+The implication of this is that this record would be EXCLUDED from a Province wide Report for the month of June. 
 
 ## Dates with times
 
