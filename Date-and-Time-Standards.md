@@ -7,7 +7,7 @@
 ** System enters a date with a time (e.g. Created/Updated timestamps)
 * Dates are a key field for both monthly reports and for list filters
 
-# Standalone dates
+## Standalone dates
 
 * Must be stored in postgres in a column with type date.
 * Must be suffixed _date in the database.
@@ -16,7 +16,7 @@
 
 Note: These dates are up to the discretion of the officer.   For example if outcome is recorded at 12:15 am Mountain Time on the night of July 1st the date would be recorded as July 1st by the officer even though in parts of BC at that exact moment it was still June 30th.  
 
-# Dates with times
+## Dates with times
 
 * Must be stored in two separate columns in postgres.
 * Must be of postgres type date and time respectively.
@@ -30,7 +30,7 @@ Note: These dates are up to the discretion of the officer.   For example if outc
 
 Note: If reporting is required on any of these fields, consider also storing the offset in order to allow reports to accurately place the date within a constrained boundary depending on the accuracy required of the reporting.
 
-# System generated dates and times
+## System generated dates and times
 
 * Must be stored stored in postgres in a column of type timestamp
 * Must be suffixed _utc_timestamp
