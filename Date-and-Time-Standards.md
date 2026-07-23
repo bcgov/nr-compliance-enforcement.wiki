@@ -46,7 +46,7 @@ All of these live in `common/methods.tsx`. Which one is correct depends on the *
 
 | Method | What it does | When to use it |
 | --- | --- | --- |
-| `formatDateColumnAsDate(value, whenAbsent?)` | Takes the date portion of the stored value literally and returns it as `yyyy-MM-dd`. **No timezone conversion** — the value never shifts. | Displaying a value from a `DATE` column (date of birth, incident date, due date). The `T00:00:00.000Z` suffix on these is a serialization artifact and must be ignored. |
+| `formatDateColumnAsDate(value, whenAbsent?)` | Takes the date portion of the stored value literally and returns it as `yyyy-MM-dd`. **No timezone conversion** — the value never shifts. | Displaying a value from a `DATE` column (e.g. date of birth). The `T00:00:00.000Z` suffix on these is a serialization artifact and must be ignored. |
 | `formatTimestampAsLocalDate(value, includeRelative?)` | Parses a UTC timestamp and returns the **local** date as `yyyy-MM-dd`. Optionally appends a relative suffix, e.g. `2026-07-01 (3 months ago)`. | Displaying the date part of a genuine `timestamp` column — a moment in time such as created/updated. |
 | `formatTimestampAsLocalTime(value)` | Parses a UTC timestamp and returns the **local** time as `HH:mm`. | Displaying the time part of a genuine `timestamp` column. |
 | `formatTimestampAsLocalDateTime(value)` | Parses a UTC timestamp and returns the **local** date and time as `yyyy-MM-dd HH:mm:ss`. | Displaying both parts of a genuine `timestamp` column. |
