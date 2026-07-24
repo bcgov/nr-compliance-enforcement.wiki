@@ -42,7 +42,12 @@ Note: If reporting is required on any of these fields, consider also storing the
 
 ## Date and time utilities
 
-All of these live in `common/methods.tsx`. Which one is correct depends on the **column type the value came from**, not on how the value looks — GraphQL serializes `DATE` and `timestamp` columns identically, so the string alone won't tell you.
+All of these live in `common/methods.tsx`. The correct method to use depends on the **column type the value came from**, not on how the value looks — GraphQL serializes `DATE` and `timestamp` columns identically, so the string alone won't tell you.  
+
+As an example: 
+* a user selects 7/24/2026 from a date picker.  
+* If it stored in a date column it is stored as 7/24/2026 but comes through the API as 7/24/2026 00:00:00
+* If it stored in a timestamp column it is stored as 7/24/2026 but comes through the API as 7/24/2026 07:00:00 or 7/24/2026 06:00:00 depending on the timezone of the user.
 
 | Method | What it does | When to use it |
 | --- | --- | --- |
