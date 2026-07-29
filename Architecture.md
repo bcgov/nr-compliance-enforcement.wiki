@@ -1,4 +1,5 @@
 The following diagram represents architecture for solution.  
 
-<img width="778" height="988" alt="image" src="https://github.com/user-attachments/assets/0ca267e9-bcfe-4265-aba4-56161b0f69d5" />
+<img width="1440" height="1440" alt="Solution Architecture" src="https://github.com/user-attachments/assets/9473dc6f-3a36-4ee3-bd3f-140a6ba435c4" />
+
 
