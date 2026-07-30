@@ -33,5 +33,4 @@ Deployment to Production is a multi step process:
 # Pipeline Visualized
 [![nr-ce-pipeline](https://github.com/user-attachments/assets/ae34cf54-d335-4fef-8c30-c737cf373a75)](https://github.com/user-attachments/assets/ae34cf54-d335-4fef-8c30-c737cf373a75)
 
-<img width="2223" height="1543" alt="nr-ce-pipeline-20260730 drawio" src="https://github.com/user-attachments/assets/e94a22af-035e-425a-9979-c117ff34bdb0" />
-
+[![nr-ce-pipeline](https://github.com/user-attachments/assets/77e72fd9-b8e4-459b-9000-3c6251166bb9)](https://github.com/user-attachments/assets/77e72fd9-b8e4-459b-9000-3c6251166bb9)
