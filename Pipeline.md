@@ -31,6 +31,5 @@ Deployment to Production is a multi step process:
 4) Review the diff in argo and manually start the production sync. 
 
 # Pipeline Visualized
-[![nr-ce-pipeline](https://github.com/user-attachments/assets/ae34cf54-d335-4fef-8c30-c737cf373a75)](https://github.com/user-attachments/assets/ae34cf54-d335-4fef-8c30-c737cf373a75)
 
 [![nr-ce-pipeline](https://github.com/user-attachments/assets/77e72fd9-b8e4-459b-9000-3c6251166bb9)](https://github.com/user-attachments/assets/77e72fd9-b8e4-459b-9000-3c6251166bb9)
