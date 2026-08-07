@@ -7,8 +7,8 @@ The `Crunchy Data Operator` uses `pgBackRest` as its backup and restore tool to 
 
 `pgBackRest` will create and push both full and incremental binary backups using a `repository` layout, where multiple equal backups are published to many repositories for redundancy, and these repositories can be backed by different storage solutions. For NatSuite we have:
 
-- An `S3` [repo](https://console.apps.silver.devops.gov.bc.ca/k8s/ns/c1c7ed-test/cronjobs/postgres-crunchy-test-repo2-full) using the NRS object storage. See [Object Store Connection Details](https://console.apps.silver.devops.gov.bc.ca/k8s/ns/c1c7ed-test/secrets/object-store). The storage path is based on the [repository configuration](https://github.com/bcgov/nr-compliance-enforcement/blob/main/charts/crunchy/values.yaml#L55)
-- A `netapp-file-backup` type PVC [repo](https://console.apps.silver.devops.gov.bc.ca/k8s/ns/c1c7ed-test/cronjobs/postgres-crunchy-test-repo1-full) which has backups managed by the data center. See [Test Backups PVC](https://console.apps.silver.devops.gov.bc.ca/k8s/ns/c1c7ed-test/persistentvolumeclaims/postgres-crunchy-test-repo1) for test namespace backups location
+- An `S3` [repo](https://console.apps.emerald.devops.gov.bc.ca/k8s/ns/f208ae-dev/cronjobs/f208ae-dev-crunchy-repo2-full) using the NRS object storage. See [Object Store Connection Details](https://vault.developer.gov.bc.ca/ui/vault/secrets/f208ae-nonprod/kv/dev%2Fnrs-c-dev/details?namespace=platform-services&version=3). The storage path is based on the [repository configuration](https://github.com/bcgov-c/tenant-gitops-f208ae/blob/main/charts/services/crunchy/values-dev.yaml#L48)
+- A `netapp-file-backup` type PVC [repo](https://console.apps.emerald.devops.gov.bc.ca/k8s/ns/f208ae-dev/cronjobs/f208ae-dev-crunchy-repo1-full) which has backups managed by the data center. See [Dev Backups PVC](https://console.apps.emerald.devops.gov.bc.ca/k8s/ns/f208ae-dev/persistentvolumeclaims/f208ae-dev-crunchy-repo1) for test namespace backups location
 
 Test Backups S3 Path: `/backups/test/cluster/version`
 
@@ -18,7 +18,7 @@ Production Backups S3 Path: `/backups/prod/cluster/version`
 
 To perform a restore, the process is handled by the Operator+Custom Resource Definition control loop in OpenShift, rather than manual/bash scripting with `psql` and logical backups.
 
-Updating the [restore stanza](https://github.com/bcgov/nr-compliance-enforcement/blob/main/charts/crunchy/values.yaml#L23) in the crunchydata values file and then synchronizing the manifest changes will trigger a point-in-time restore for the cluster and all of its databases.
+Updating the [restore stanza](https://github.com/bcgov-c/tenant-gitops-f208ae/blob/main/charts/services/crunchy/values-dev.yaml#L24) in the crunchydata values file and then synchronizing the manifest changes will trigger a point-in-time restore for the cluster and all of its databases.
 
 Alternatively, you can patch the CRD manually using `oc` eg:
 
