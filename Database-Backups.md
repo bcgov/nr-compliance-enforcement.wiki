@@ -14,6 +14,26 @@ Test Backups S3 Path: `/backups/test/cluster/version`
 
 Production Backups S3 Path: `/backups/prod/cluster/version`
 
+## S3 Conf Secret
+Due to challenges with secrets in gitops, the s3 secret is version controlled as empty and set to have its data stanza ignored by argocd so that a dev can manually set the secret contents during 1-time setup. The structure of the data content is:
+
+```yaml
+kind: Secret
+apiVersion: v1
+metadata:
+  name: f208ae-dev-crunchy-s3-secret
+data:
+  s3.conf:
+    [global]
+    repo2-s3-key=.....
+    repo2-s3-key-secret=.....
+type: Opaque
+```
+
+> NOTE: Do not quote the credential strings, this breaks during the s3.conf ingestion
+
+If this secret is invalid do note that when the cluster restarts instances they will not come up properly and will begin to fill their WALs until resolved.
+
 ## Restore Process
 
 To perform a restore, the process is handled by the Operator+Custom Resource Definition control loop in OpenShift, rather than manual/bash scripting with `psql` and logical backups.
