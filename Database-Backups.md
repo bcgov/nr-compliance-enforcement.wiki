@@ -34,6 +34,16 @@ type: Opaque
 
 If this secret is invalid do note that when the cluster restarts instances they will not come up properly and will begin to fill their WALs until resolved.
 
+## Community Container Backups
+We additionally have the community deployed container backups which take raw sql dumps and push them to a separate redundant PVC separate of crunchy's PVC. This also pushes the sql files to the secure bucket that has backups, so raw sql backups are available in addition to crunchy's binary backups.
+
+> Note that the cronjob's secret is hollow/untracked content in terms of argocd, just like the above section and so is manually filled during 1-time setup.
+
+- https://vault.developer.gov.bc.ca/ui/vault/secrets/f208ae-nonprod/kv/test%2Fnrs-c-test?namespace=platform-services
+- https://console.apps.emerald.devops.gov.bc.ca/k8s/ns/f208ae-test/secrets/f208ae-test-backup-s3-secret
+
+then the secret is pulled in by the backup container and authenticates to the secure bucket.
+
 ## Restore Process
 
 To perform a restore, the process is handled by the Operator+Custom Resource Definition control loop in OpenShift, rather than manual/bash scripting with `psql` and logical backups.
