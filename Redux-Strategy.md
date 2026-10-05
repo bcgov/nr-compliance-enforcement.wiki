@@ -33,7 +33,7 @@ The following migration path away from Redux could be considered in priority ord
   * useCodeTables for codetable lookups.   For code tables exposed through GQL skip the legacy backend passthrough and get from cm backend directly.   Slices and Reducers can be be removed.  For REST code tables, leave them in redux.
 * Remove openModal functionality and refactor using <modal> in the required components
 
-Once these are done this should pretty much isolate redux to the complaints area which could be done as part of a larger refactor that consolidate into a single backend.
+Once these are done this should pretty much isolate redux to the complaints area which could be done as part of a larger refactor that consolidate into a single backend however this is a significant effort and may not add commensurate value. 
 
 
 
