@@ -90,3 +90,13 @@ After your migration is created perform a refresh and the application will updat
 ![image](https://github.com/bcgov/nr-compliance-enforcement/assets/100624415/5c1027c7-a780-4f4f-ae76-691eedccd187)
 
 What you're looking for is your state changes, but just as importantly the `_persist` property should show that your version number is the same as your updated config value.
+
+## Updating content in Redux without changing the shape
+
+As the Redux migration use Redux persist in order to load things like Code tables once Natsuite also includes a code table version that is stored in the database that increments automatically with each flyway migration.   As part of the application startup Natsuite checks the code table version stored in the redux store, and compares it against the version that's in the database.   If the version in the database is higher than the version in the store then the code tables are all reloaded to ensure the user has access to the most up to data meta data.
+
+However as of October 5, 2026 there is a known issue in the development environment.   
+
+Because each development deployment starts from scratch (code table version 1) a situation can arise where the code table version that is stored in redux is equal to the version in the database and as a result new values added in that development PR might not appear in redux.
+
+The easiest solution to this is to clear your local application cache or to close all incognito browser windows and launch the application in an incognito window.
