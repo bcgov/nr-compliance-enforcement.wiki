@@ -28,5 +28,12 @@ The following migration path away from Redux could be considered in priority ord
 * Address low hanging fruit and quick wins by removing the following from Redux:
   * Replace URL management such as investigationListUrl with useSearchParams
   * Create a useLocalStorage hook or similar to track things like sidebar position, active tab, list vs. map view etc
-* Wrap Code tables in a hook.   Delete the selectors for code tables provided by GQL and point to the existing selectors for complaints.
+* Build hooks to wrap certain functionality.  
+  * useOfficers for officers and the current user.  The slices and reducers can probably be removed now that this is stored in the shared schema
+  * useCodeTables for codetable lookups.   For code tables exposed through GQL skip the legacy backend passthrough and get from cm backend directly.   Slices and Reducers can be be removed.  For REST code tables, leave them in redux.
+* Remove openModal functionality and refactor using <modal> in the required components
+
+Once these are done this should pretty much isolate redux to the complaints area which could be done as part of a larger refactor that consolidate into a single backend.
+
+
 
