@@ -1,4 +1,4 @@
-For information on applying roles see: https://github.com/bcgov/nr-compliance-enforcement/wiki/Adding-and-Managing-Users
+For information on applying roles see: https://github.com/bcgov/nr-compliance-enforcement/wiki/System-Administration
 
 The following table describes the roles in the system
 
