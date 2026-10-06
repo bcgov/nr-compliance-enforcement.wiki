@@ -9,6 +9,8 @@ Access control in NatSuite happens at two levels:
 
 ## Application-Level
 
+For information on managing application level controls see: https://github.com/bcgov/nr-compliance-enforcement/wiki/Adding-and-Managing-Users
+
 ### Authentication
 
 **JwtAuthGuard** (`backend/src/auth/jwtauth.guard.ts`, `backend-cm/src/auth/jwtauth.guard.ts`)
