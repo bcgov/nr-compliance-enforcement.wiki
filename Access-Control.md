@@ -9,7 +9,7 @@ Access control in NatSuite happens at two levels:
 
 ## Application-Level
 
-For information on managing application level controls see: https://github.com/bcgov/nr-compliance-enforcement/wiki/Adding-and-Managing-Users
+For information on managing application level controls see: https://github.com/bcgov/nr-compliance-enforcement/wiki/System-Administration
 
 ### Authentication
 
