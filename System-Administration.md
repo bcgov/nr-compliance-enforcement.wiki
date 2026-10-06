@@ -53,9 +53,9 @@ As per security best practices that number of people that can add users change r
 
 <img width="1866" height="459" alt="image" src="https://github.com/user-attachments/assets/0ee885ea-8db0-4093-844a-e923bef89abc" />
 
-2) Click on the team "Natsuite Wolverine - Restricted Access"
+2) Click on the team "Wolverine"
 
-<img width="1867" height="411" alt="image" src="https://github.com/user-attachments/assets/36a66391-3452-411d-84b3-d3581f928bf4" />
+<img width="1799" height="411" alt="image" src="https://github.com/user-attachments/assets/e528f3ab-e7d4-46c0-8ca7-c2d7e5c263b1" />
 
 3) Scroll down and click on "Add New Team Members"
 
