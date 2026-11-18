@@ -25,7 +25,7 @@ flowchart LR
 
 ## 1. Public code table API
 
-Four read-only routes on the backend, each returning a full list with no parameters.
+Four read-only routes on the backend:
 
 | Route | Returns | Source |
 |---|---|---|
