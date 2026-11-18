@@ -94,7 +94,7 @@ Community stores the **name**, not the code, because the complaint import matche
 
 Proxy errors: 400 means a header is missing or the name does not match, 407 not approved, 502 NatCom rejected or did not answer the call.
 
-## 3. Form submissions staged as complaints
+## 3. Getting form submissions and staging them as complaints
 
 // TODO
 
