@@ -2,7 +2,7 @@
 
 NatCom integrates with [CHEFS](https://submit.digital.gov.bc.ca/app) (Common Hosted Form Service) in two directions:
 
-1. **CHEFS reads code tables from NatCom.** Form dropdowns (community, park, violation type, species) are filled from a NatCom REST API protected by an API key.
+1. **CHEFS reads code tables from NatCom.** Form dropdowns (community and park) are filled from a NatCom REST API protected by an API key.
 2. **NatCom receives form submissions from CHEFS.** Each completed submission becomes a complaint, through the same staging pipeline used for WebEOC.
 
 ```mermaid
@@ -31,14 +31,12 @@ Four read-only routes on the backend:
 |---|---|---|
 | `GET /api/v1/public/community` | `code`, `name`, `zone`, `region` | `shared.cos_geo_org_unit_flat_mvw` (one list for all agencies) |
 | `GET /api/v1/public/park` | `parkGuid`, `externalId`, `name`, `legalName`, `parkAreas[]` | `shared.park` |
-| `GET /api/v1/public/violation` | `violation`, `shortDescription`, `longDescription`, `displayOrder`, `isActive` | `complaint.violation_code`, active only |
-| `GET /api/v1/public/species` | `species`, `shortDescription`, `longDescription`, `displayOrder`, `isActive`, `isLargeCarnivore`, `isDisplayedOnComplaint` | `shared.species_code`, active only |
 
 **Authentication.** Every request needs an `x-api-key` header matching `PUBLIC_API_KEY`. A missing or wrong key returns 401. This key is separate from the other API keys and gives no access to any other route.
 
 **Network.** The backend is only reachable through the frontend route, so the address CHEFS uses is `https://<frontend host>/api/v1/public`.
 
-**How it works.** Violation types are read directly by the backend. Community, park and species live in the shared schema, so the backend asks backend-cm for them using `CASE_API_KEY`; backend-cm's role guard accepts that key.
+**How it works.** Community and park live in the shared schema, so the backend asks backend-cm for them using `CASE_API_KEY`; backend-cm's role guard accepts that key.
 
 Code: `backend/src/v1/public/`, `backend/src/auth/publicapikey.guard.ts`.
 
@@ -96,16 +94,14 @@ Proxy errors: 400 means a header is missing or the name does not match, 407 not 
 
 ## 3. Getting form submissions and staging them as complaints
 
-// TODO
+
 
 ### Configuration (webeoc service)
 
 | Variable | Purpose |
 |---|---|
 | `CHEFS_NATS_HOST` | Event stream address (hosted test: `wss://stream-test.apps.silver.devops.gov.bc.ca`) |
-| `CHEFS_NATS_WEBSOCKETS` | `true` for hosted CHEFS, which only accepts websockets |
 | `CHEFS_NATS_NKEY_SEED` | Credential for hosted CHEFS; when set it is used instead of user and password |
-| `CHEFS_NATS_USER`, `CHEFS_NATS_PASSWORD` | Credentials for a local CHEFS |
 | `CHEFS_STREAM_NAME` | `CHEFS` |
 | `CHEFS_FORM_ID` | The form whose submissions become complaints |
 | `CHEFS_DURABLE_FORM_ID` | Suffix for the durable consumer name; must be unique per environment and per developer |
@@ -113,7 +109,10 @@ Proxy errors: 400 means a header is missing or the name does not match, 407 not 
 | `CHEFS_API_KEY` | The form's API key |
 | `CHEFS_SEQ_RESET_VALUE` (backend) | Optional yearly reset value for the sequence, default `800000` |
 
+
 ## 4. Local development
+
+// TODO - expand
 
 Hosted CHEFS cannot reach a developer machine, so dropdowns can only be tested against a local deployment of CHEFS.
 
