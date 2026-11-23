@@ -117,6 +117,61 @@ Transforms can be found in the the CHEFS/transform directory and are driven by t
 | `callDetailsTransform` | Prepends the 'Previously reported' field and appends the CHEFS Submission ID to the Call details field. |
 | `violationTypeTransform` | One the chefs form the violation types are entered through a series of checkboxes labeled violation_type_# when a checkbox is selected a radio button then maps to the various violation types within NatSuite.   In some cases more than one radio button maps to a single NatSuite violation type value, in this circumstance the values are suffixed with an incrementing number.   This role of this transform is to remove all the suffixes. |
 
+### CHEFS Form Configuration
+
+**Basic Field Configuration**
+
+The API tab allows a user to specify how the data field will appear in the JSON returned from the CHEFS API
+
+| Field | Value |
+|---|---|
+| Property Name | any name, for example `cos_caller_email` |
+
+**Advanced Field Configuration**
+
+For the Type of incident section there are several radio buttons that map to shared.violation_code values.  This is configured in two places in CHEFS
+
+| CHEFS Tab | Field | Value |
+|---|---|---|
+| Data | `Label` | What gets displayed to the user. |
+| Data | `Value` | What gets sent to the backend.   These must be unique so if multiple values map to the same violation code they must be suffixed _# where # increments from 1. |
+| API| `Property Name` | violation_type_# where # increments 1, for each set of radio buttons on the form. |
+
+**Custom Configuration / Validation**
+
+There are two significant CHEFS customizations that have been done using advanced CHEFS functionality
+
+1) Mutually Exclusive Checkboxes in Type of Incident section:
+
+On the logic tab there is some advanced logic titled `Disable when another is checked`.  If at least one other checkbox (based on property name) is true it:
+* disables the current checkbox
+* Greys out the label to make it more evident it is disabled.
+
+This logic is replicated for each checkbox int he section.
+
+2) Custom component validation:
+
+The map and the file upload component are CHEFS custom components and neither allows for custom validation, however by using two form components validation can be mimiced:
+
+The validation text is an HTML div configured as follows:
+
+| CHEFS Tab | Field | Value |
+|---|---|---|
+| Display | `HTML Tag` | `div` |
+| Display | `Content` | The message to be displayed to the user, including CSS to format it. |
+| Conditional | `Advanced Conditions` | JavaScript validation to determine if the text should be shown or hidden. |
+
+A text field that will be assigned the d-none CSS so that it is validated but always hidden (input type=hidden is excluded from typical validation):
+
+| CHEFS Tab | Field | Value |
+|---|---|---|
+| Display | `Label` | The label to give the field.  This SHOULD never be seen, but give it something just in case. |
+| Display | `Custom CSS Class` | `d-none` |
+| Data | `Calculated Value` | placeholder value for what will be passed (and ignored) through the API. |
+| Validation | `Advanced Conditions` | JavaScript validation to determine if the field is valid or not.  Should look a lot like the JavaScript from the previous field. |
+
+**WARNING:  Once you set d-none on the field it will be hard to find in CHEFS!    But if you mouse around in the space where it should be eventually the controls to edit it will show.  **
+
 ### Configuration (webeoc service)
 
 | Variable | Purpose |
