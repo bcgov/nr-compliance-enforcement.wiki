@@ -25,7 +25,7 @@ flowchart LR
 
 ## 1. Public code table API
 
-Four read-only routes on the backend:
+Two read-only routes on the backend:
 
 | Route | Returns | Source |
 |---|---|---|
@@ -94,6 +94,13 @@ Proxy errors: 400 means a header is missing or the name does not match, 407 not 
 
 ## 3. Getting form submissions and staging them as complaints
 
+### CHEFS Subscriber Service
+
+Similiar to the webEOC Subscriber Service, this service implements OnModuleInit so when the container/pod is restarted it will attempt to connect to NATS.  However this will be the CHEFS NATS installation as configured in the CHEFS_NATS_HOST environment variable.   Unlike the NatSuite NATS which connects via username and password, the CHEFS NATS uses [NKey Authentication](https://deepwiki.com/nats-io/nkeys) which is driven from the CHEFS_NATS_NKEY_SEED environment variable.
+
+Once connected the service will attempt to setup a consumer that is listening to the public stream for the CHEFS form configured in the CHEFS_FORM_ID environment variable.   
+
+When a form submission event is received the code will first confirm that it a completed form and not a draft submission (although the NatSuite CHEFS form is currently not configured to support draft submissions.)  As the public stream does not contain any information about the form payload, the full complaint details are then retrieved via the CHEFS API.  This was an intentional design decision over the use of the CHEFS private stream to ensure that a complaint will not be entered that is larger than the [available encrypted payload limit.](https://developer.gov.bc.ca/docs/default/Component/chefs-techdocs/Capabilities/Integrations/Event-Stream-Service/#natsio:~:text=ALSO%20IMPORTANT%20%2D%20The%20allowed%20encrypted%20message%20size%20is%20%3C%201%20Mb.) 
 
 
 ### Configuration (webeoc service)
