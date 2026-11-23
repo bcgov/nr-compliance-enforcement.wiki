@@ -119,6 +119,15 @@ Transforms can be found in the the CHEFS/transform directory and are driven by t
 
 ### CHEFS Form Configuration
 
+** Top Level Form Configuration **
+
+Under 'Event Stream Settings' the following should be set:
+
+| Field | Value |
+|---|---|
+| ESS Account Name | Must be requested by CHEFS.  It's really long. |
+| Enable Public Steam | Checked |
+
 **Basic Field Configuration**
 
 The API tab allows a user to specify how the data field will appear in the JSON returned from the CHEFS API
