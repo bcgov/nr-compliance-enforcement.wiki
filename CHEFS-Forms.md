@@ -113,9 +113,9 @@ Transforms can be found in the the CHEFS/transform directory and are driven by t
 | `mapCoordinatesTransform` | The CHEFS map data is not configurable so we need to map it manually to the complaint format. |
 | `callerNameTransform` | Concatenates First Name and Last Name into a single field. |
 | `datetimePickerTransform` | WebEOC sends dates/times in the America/Vancouver timezone, and we convert that to UTC so we convert anything submitted to CHEFS into the same format. |
-| `suspectDetailsTransform` | Blah Blah |
-| `callDetailsTransform` | Blah Blah |
-| `violationTypeTransform` | Blah Blah |
+| `suspectDetailsTransform` | Concatenates the Suspect, Witness and Vehicle details into a single field. |
+| `callDetailsTransform` | Prepends the 'Previously reported' field and appends the CHEFS Submission ID to the Call details field. |
+| `violationTypeTransform` | One the chefs form the violation types are entered through a series of checkboxes labeled violation_type_# when a checkbox is selected a radio button then maps to the various violation types within NatSuite.   In some cases more than one radio button maps to a single NatSuite violation type value, in this circumstance the values are suffixed with an incrementing number.   This role of this transform is to remove all the suffixes. |
 
 ### Configuration (webeoc service)
 
