@@ -119,7 +119,7 @@ Transforms can be found in the the CHEFS/transform directory and are driven by t
 
 ### CHEFS Form Configuration
 
-** Top Level Form Configuration **
+**Top Level Form Configuration**
 
 Under 'Event Stream Settings' the following should be set:
 
