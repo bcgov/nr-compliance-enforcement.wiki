@@ -50,6 +50,11 @@ An alert with the following characteristics:
 
 **How to resolve**
 
+Information gathering via the following:
+* `patronictl list`
+* `patronictl history`
+* `pgbackrest info`
+
 Issues with pgwal may be able to be resolved by restarting the services:
 - Connect to the crunchy leader via terminal
 - Check the status
