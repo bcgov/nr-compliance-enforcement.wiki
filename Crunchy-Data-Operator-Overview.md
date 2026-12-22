@@ -38,6 +38,32 @@ A leader outputs:
 2025-01-23 20:57:21,985 INFO: no action. I am (postgres-crunchy-dev-db-b2wh-0), the leader with the lock
 ```
 
+# Troubleshooting
+
+## PVC Running out of space
+
+**How to identify**
+
+An alert with the following characteristics:
+- alertname = KubePersistentVolumeFillingUp
+- persistentvolumeclaim = f208ae-{env}-crunchy-db-{pod}-{pgwal | pgdata}
+
+**How to resolve**
+
+Issues with pgwal may be able to be resolved by restarting the services:
+- Connect to the crunchy leader via terminal
+- Check the status
+  - `patronictl list`
+- Reinitialize each replica (do not reinitialize the leader)
+  - `patronictl reinit f208ae-{env}-crunchy-ha f208ae-{env}-crunchy-db-{pod}-0`
+- If this does not resolve the issue the root cause of what is is filling up the wal might need to be addressed.
+
+Issues with pgdata usually just need an expansion of space:
+- Update `charts/services/crunchy/values-{env}.yaml`
+- If required request additional storage-netapp-block-standard-quota 
+- Increase value in `instances.dataVolumeClaimSpec.storage`
+- Consider also increasing `instances.dataVolumeClaimSpec.walStorage` and `pgBackRest.pvc.volume.storage` if required.
+
 # Notes
 
 GitHub Repository: https://github.com/CrunchyData/postgres-operator
