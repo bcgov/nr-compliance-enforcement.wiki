@@ -60,6 +60,7 @@ Issues with pgwal may be able to be resolved by restarting the services:
 - Check the status
   - `patronictl list`
 - Reinitialize each replica (do not reinitialize the leader and ensure the leader is reachable via psql otherwise there's risk of dataloss)
+  - in the openshift console in the terminal of the leader pod you can simply run `psql` and it will auto auth to verify the above
   - `patronictl reinit f208ae-{env}-crunchy-ha f208ae-{env}-crunchy-db-{pod}-0`
 - If this does not resolve the issue the root cause of what is is filling up the wal might need to be addressed.
 
